@@ -96,6 +96,17 @@ auto-rickshaw-rush/
 └── README.md
 ```
 
+## Building the app (APK / AAB)
+
+See [app.md](app.md) — step-by-step, in plain language: what to
+install (Godot 4.6/4.7, export templates, Android SDK, JDK 17,
+keystore), how to run it on desktop, how to export a debug APK
+for testing, how to export a signed AAB for Google Play, and
+internal testing in Play Console. Optimisation notes are in
+[docs/OPTIMISATION.md](docs/OPTIMISATION.md). No APK/AAB was
+built here — Godot is not installed on this workspace VM.
+Build this game second — the puzzle is the retention test.
+
 ## How to open it
 
 1. Install **Godot 4.4 or later** (https://godotengine.org/download).

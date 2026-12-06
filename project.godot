@@ -25,7 +25,20 @@ window/size/viewport_width=720
 window/size/viewport_height=1280
 window/size/resizable=true
 window/handheld/orientation=1
+window/size/stretch/mode="canvas_items"
+window/size/stretch/aspect="expand"
+window/energy_saving/keep_screen_on=true
 ; Portrait, phone-first. 3D runner, camera behind the rickshaw.
+; stretch=canvas_items + aspect=expand: the HUD and 3D view
+; fill tall, short and notched phones instead of letterboxing.
+; keep_screen_on: the screen must not sleep mid-run.
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+; Lets you test swipe / tap on desktop with the mouse, and
+; makes touch input behave on phones. No cost on device.
 
 [physics]
 
@@ -41,8 +54,23 @@ common/physics_ticks_per_second=60
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+textures/default_texture_filter=1
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/screen_space_aa=0
 ; gl_compatibility keeps the game running on low-end Android
 ; (Helio G-series, 2-3 GB RAM). A 3D runner is already the
 ; heaviest of the three game concepts — do not ship it on a
-; renderer low-end phones cannot run. Target <50 MB if 3D,
+; renderer low-end phones cannot run. Target <40 MB if 3D,
 ; and test on a sub-Rs.10,000 phone before any launch.
+; import_etc2_astc=true is REQUIRED for Android export — Godot
+; refuses to export to Android without it, and ETC2/ASTC keeps
+; textures small in GPU memory on Mali / Adreno low-end GPUs.
+; msaa_3d=0 and screen_space_aa=0: no anti-aliasing in 3D.
+; On a fast-moving runner at 720p, AA costs a lot of GPU time
+; on Helio phones and the motion hides the jaggies anyway.
+; Turn AA back on only if a low-end test phone holds 60 fps
+; with it — measure first, do not guess.
+; Shadows / lights: keep to ONE directional light and NO
+; real-time shadows in v1 (see docs/OPTIMISATION.md). Add
+; shadows only after a low-end phone proves it can hold fps.
