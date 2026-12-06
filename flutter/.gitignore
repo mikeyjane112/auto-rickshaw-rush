@@ -1,0 +1,19 @@
+# Flutter / Dart — generated files. Do not commit these.
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.apk
+*.aab
+*.ipa
+
+# Local IDE / OS noise
+.idea/
+.DS_Store
+*.log
+
+# Never commit secrets. No passwords, tokens, API keys or
+# keystores belong in this repo — ever.
+*.keystore
+*.jks
+*.env

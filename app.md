@@ -352,8 +352,83 @@ terminal only when the GUI export works and you want it faster.
 
 ---
 
+---
+
+## 9. Flutter version (APK / AAB via Flutter + Codemagic)
+
+There is a second, complete version of this game in
+`flutter/` — **2D side-view**, Flutter + Flame instead of
+Godot 3D. Pratik chose Flutter for both games (6 Dec 2026):
+one stack, native mobile performance, Flutter is his core
+skill, and Codemagic builds the APK/AAB directly. The Godot
+3D instructions above still work — this is the alternative,
+not a replacement. Remember: Flutter + Flame is 2D-only, so
+the Flutter version is a side-view runner; a proper 3D runner
+stays in the Godot project.
+
+### 9a. What you need
+
+- **Flutter SDK 3.22+** — https://flutter.dev/docs/get-started/install.
+  Check it with `flutter doctor`.
+- **Android Studio** (same install as step 1c above — SDK,
+  JDK 17, NDK). Run `flutter doctor --android-licenses` once.
+- No export templates, no Godot needed for this version.
+
+### 9b. Run it
+
+```bash
+cd flutter
+flutter pub get
+flutter run            # debug on a plugged-in phone / emulator
+flutter test           # state + spawner tests
+```
+
+### 9c. APK for testing (Flutter)
+
+```bash
+cd flutter
+flutter build apk --release --split-per-abi
+```
+
+This makes `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`.
+Install it the same way as in step 3 (`adb install -r <file>`
+or send it to the phone and tap it). Debug APK, no keystore
+needed: `flutter build apk --debug`.
+
+### 9d. AAB for Google Play (Flutter)
+
+1. **Keystore first** — same keystore rules as step 1d, and
+   use a **different keystore file from Chai Stall Puzzle**
+   (one per app). Create `flutter/android/key.properties`
+   (git-ignored) with the keystore path, alias and passwords.
+   Never paste the passwords in chat or in the repo.
+2. **Bump the version** in `flutter/pubspec.yaml`
+   (`version: 1.0.0+1` — the `+1` is the version code).
+3. Build:
+   ```bash
+   cd flutter
+   flutter build appbundle --release
+   ```
+   This makes `build/app/outputs/bundle/release/app-release.aab`.
+   Upload it in Play Console → Internal testing, exactly as in
+   step 5 above. Same package name as the Godot version
+   (`com.mikeyjane112.autorickshawrush`) — **do not use both
+   versions for the same Play app**; pick one stack per app.
+
+### 9e. Codemagic (build in the cloud, no local Android SDK)
+
+1. Sign in at https://codemagic.io with GitHub, connect this repo.
+2. Add app → pick **Flutter App**, workflow **Flutter Workflow**.
+3. Set the working directory to `auto-rickshaw-rush/flutter/`.
+4. Codemagic builds the APK/AAB on its machines — download the
+   file from the build page. For a signed release build, add the
+   keystore in Codemagic → Code signing.
+5. Codemagic is a **builder**, not a code viewer and not a
+   Godot builder — for the Godot 3D version, use the steps above.
+
 *Last updated 6 Dec 2026. Play requirements (target API, 16 KB
 pages, closed-testing rules) change — check Play Console and
 the Godot release notes for your exact version on the day you
 upload. No APK/AAB was built on this workspace; Godot is not
-installed here.*
+installed here. No Flutter APK/AAB was built here either —
+Flutter is not installed on this workspace.*

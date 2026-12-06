@@ -1,0 +1,24 @@
+name: auto_rickshaw_rush
+description: "Auto Rickshaw Rush — Indian endless runner, 2D side-view (Flutter + Flame). The 3D Godot version lives in the parent folder; this is the 2D Flutter port."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Flame renders the road on canvas (60fps) — traffic, road and
+  # the rickshaw are drawn, not rebuilt as Flutter widgets.
+  flame: ^1.17.0
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

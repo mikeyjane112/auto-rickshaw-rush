@@ -61,11 +61,14 @@ retention gate, and scope lock.
   Puzzle, and Jolt / navigation are already built in. Unity is
   the alternative if 3D art / asset-store needs grow — it is a
   real option, not a default.
-- **Why not Flutter?** Flutter + Flame is 2D-only. Do not build
-  the 3D version in Flutter. A 2D side-runner prototype *can*
-  be Flutter/Flame or Godot 2D — and a 2D runner is even harder
-  to differentiate visually, which is why the twist matters more
-  than the dimension.
+- **Flutter version:** there is now a complete Flutter + Flame
+  **2D side-view** port in [`flutter/`](flutter/README.md) —
+  same rules, same Garage/routes, responsive + performance-tuned.
+  Pratik chose Flutter for both games on 6 Dec 2026 (one stack,
+  native performance, Codemagic builds the APK/AAB). Flutter +
+  Flame is 2D-only, so the Flutter version is a side-view runner;
+  a proper 3D runner stays in this Godot project. Pick one stack
+  per Play app, do not ship both under the same package name.
 
 ## Project layout
 

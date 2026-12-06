@@ -1,0 +1,371 @@
+import 'dart:math' as math;
+import 'package:flame/components.dart';
+import 'package:flame/game.dart';
+import 'package:flutter/material.dart';
+import 'run_controller.dart';
+import 'runner_state.dart';
+import 'spawner.dart';
+
+/// Flame game for Auto Rickshaw Rush — 2D side view.
+///
+/// The Godot version is 3D; this Flutter port is deliberately 2D:
+/// Flutter + Flame is 2D-only, and a 2D side-runner is the version
+/// that can actually ship from this stack. The rules are the same
+/// as Godot: 3 lanes, jump, slide, never block all 3 lanes, speed
+/// ramps 12 → 32 m/s, near-miss combo capped at ×8.
+///
+/// Lanes are 3 horizontal rows. The rickshaw sits at ~18% from
+/// the left; the world moves right → left. Jump = a vertical arc,
+/// slide = ducking under a banner. Potholes must be jumped,
+/// banners must be slid under, vehicles must be dodged by lane.
+///
+/// Performance:
+/// - Everything is drawn on canvas (rects + circles + text) —
+///   no Flutter widgets in the loop, no image assets in v1.
+/// - Obstacles / fares / power-ups come from fixed pools
+///   (max 24 live entities). Spawning reuses an inactive entry;
+///   nothing is allocated per spawn and nothing is freed per
+///   frame — the classic runner pooling trick from Godot road.gd.
+/// - Particles capped at 20. No setState in the loop; the HUD
+///   reads [RunController] via ListenableBuilder.
+class RunnerGame extends FlameGame {
+  RunnerGame(this.controller);
+
+  final RunController controller;
+  late final _World world;
+
+  /// 0 = top lane, 1 = middle, 2 = bottom.
+  int lane = 1;
+  double jumpOffset = 0; // 0 = on ground, >0 = in the air (px up)
+  double _jumpVelocity = 0;
+  bool isSliding = false;
+  double _slideTimer = 0;
+
+  static const double _gravity = 1400; // px/s^2
+  static const double _jumpSpeed = 620; // px/s
+
+  void moveLeft() {
+    if (lane > 0) lane--;
+  }
+
+  void moveRight() {
+    if (lane < 2) lane++;
+  }
+
+  void jump() {
+    if (jumpOffset == 0 && !isSliding) _jumpVelocity = _jumpSpeed;
+  }
+
+  void slide() {
+    if (jumpOffset == 0 && !isSliding) {
+      isSliding = true;
+      _slideTimer = 0.7; // same as Godot rickshaw.gd SLIDE_TIME
+    }
+  }
+
+  @override
+  Future<void> onLoad() async {
+    world = _World(controller, this);
+    add(world);
+  }
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    if (!controller.state.isRunning) return;
+    // Jump physics (arc) + slide timer — fixed, cheap, no Jolt
+    // needed for a 2D side view.
+    if (_jumpVelocity != 0 || jumpOffset > 0) {
+      _jumpVelocity -= _gravity * dt;
+      jumpOffset = math.max(0, jumpOffset + _jumpVelocity * dt);
+      if (jumpOffset == 0) _jumpVelocity = 0;
+    }
+    if (isSliding) {
+      _slideTimer -= dt;
+      if (_slideTimer <= 0) isSliding = false;
+    }
+  }
+}
+
+enum _Kind { car, bus, barricade, pothole, banner, fare, shield, magnet }
+
+class _Entity {
+  _Entity();
+  bool active = false;
+  _Kind kind = _Kind.car;
+  int lane = 1;
+  double x = 0;
+  bool nearMissReported = false;
+}
+
+class _World extends PositionComponent {
+  _World(this.controller, this.game);
+
+  final RunController controller;
+  final RunnerGame game;
+  final Spawner _spawner = Spawner();
+
+  // Fixed pools — see class doc. 24 is enough: at max speed and
+  // minimum spawn interval (~0.7s) at most ~12 are on screen.
+  final List<_Entity> _pool =
+      List.generate(24, (_) => _Entity());
+  final List<Offset> _sparks = [];
+
+  static const double _pxPerMetre = 18;
+
+  double get _speedPx => controller.state.speed * _pxPerMetre;
+
+  double laneY(int lane, Vector2 size) {
+    // 3 rows in the lower 60% of the game area.
+    final top = size.y * 0.38;
+    final gap = size.y * 0.20;
+    return top + lane * gap;
+  }
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    this.size = size;
+    position = Vector2.zero();
+  }
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    final state = controller.state;
+    if (!state.isRunning) return;
+    state.tick(dt);
+
+    // Spawn waves from the distance-driven spawner.
+    final wave = _spawner.update(dt, state.distance, controller.route.trafficDensity);
+    if (wave != null) _spawnWave(wave);
+
+    final rickshawX = size.x * 0.18;
+    final rickshawY = laneY(game.lane, size) - game.jumpOffset;
+    final rickshawHalf = size.y * 0.045;
+
+    for (final e in _pool) {
+      if (!e.active) continue;
+      e.x -= _speedPx * dt * (e.kind == _Kind.fare ? 1.0 : 0.9);
+      // Magnet: fares drift towards the rickshaw.
+      if (e.kind == _Kind.fare && controller.magnetActive) {
+        final target = laneY(game.lane, size);
+        final ey = laneY(e.lane, size);
+        if ((ey - target).abs() > 2) {
+          e.lane = (ey > target) ? e.lane - 1 : e.lane + 1;
+        }
+      }
+      final ey = laneY(e.lane, size);
+      final dx = (e.x - rickshawX).abs();
+      final dy = (ey - rickshawY).abs();
+      final hitX = dx < size.x * 0.06;
+      final hitY = dy < rickshawHalf + size.y * 0.03;
+
+      if (e.kind == _Kind.fare && hitX && hitY) {
+        e.active = false;
+        controller.onFare();
+        continue;
+      }
+      if ((e.kind == _Kind.shield || e.kind == _Kind.magnet) &&
+          hitX &&
+          hitY) {
+        e.active = false;
+        if (e.kind == _Kind.shield) controller.shieldActive = true;
+        if (e.kind == _Kind.magnet) controller.magnetActive = true;
+        continue;
+      }
+      // Crash rules: pothole needs a jump, banner needs a slide,
+      // vehicles/barricades need a different lane.
+      final airborne = game.jumpOffset > size.y * 0.04;
+      var crash = false;
+      if (hitX && hitY) {
+        switch (e.kind) {
+          case _Kind.pothole:
+            crash = !airborne;
+          case _Kind.banner:
+            crash = !game.isSliding;
+          case _Kind.car:
+          case _Kind.bus:
+          case _Kind.barricade:
+            crash = true;
+          case _Kind.fare:
+          case _Kind.shield:
+          case _Kind.magnet:
+            break;
+        }
+      }
+      if (crash) {
+        e.active = false;
+        if (controller.shieldActive) {
+          controller.shieldActive = false; // shield absorbs one crash
+          _burst(rickshawX, rickshawY);
+        } else {
+          controller.endRun();
+          return;
+        }
+      }
+      // Near-miss: a vehicle passed the rickshaw in an adjacent
+      // lane without crashing — chains the combo (max ×8).
+      if (!e.nearMissReported &&
+          e.x < rickshawX &&
+          (e.kind == _Kind.car || e.kind == _Kind.bus) &&
+          (e.lane - game.lane).abs() == 1) {
+        e.nearMissReported = true;
+        controller.onNearMiss();
+        _burst(rickshawX, rickshawY);
+      }
+      if (e.x < -80) e.active = false; // recycle to the pool
+    }
+
+    // Sparks drift up and fade out: remove any that left the
+    // game area, and cap the list at 20 (never mutate a list
+    // while iterating it).
+    for (var i = 0; i < _sparks.length; i++) {
+      _sparks[i] = _sparks[i] + const Offset(0, -40 * dt);
+    }
+    _sparks.removeWhere((s) => s.dy < -10);
+    while (_sparks.length > 20) {
+      _sparks.removeAt(0);
+    }
+  }
+
+  void _spawnWave(SpawnWave wave) {
+    final x = size.x + 40;
+    for (final lane in wave.blockedLanes) {
+      final e = _take();
+      if (e == null) return;
+      e.kind = _Kind.car;
+      e.lane = lane;
+      e.x = x;
+    }
+    if (wave.hasPothole) {
+      final e = _take();
+      if (e != null) {
+        e.kind = _Kind.pothole;
+        e.lane = wave.freeLane;
+        e.x = x + 120;
+      }
+    }
+    if (wave.hasBanner) {
+      final e = _take();
+      if (e != null) {
+        e.kind = _Kind.banner;
+        e.lane = wave.freeLane;
+        e.x = x + 220;
+      }
+    }
+    if (wave.hasFare) {
+      final e = _take();
+      if (e != null) {
+        e.kind = _Kind.fare;
+        e.lane = wave.freeLane;
+        e.x = x + 60;
+      }
+    }
+  }
+
+  _Entity? _take() {
+    for (final e in _pool) {
+      if (!e.active) {
+        e.active = true;
+        e.nearMissReported = false;
+        return e;
+      }
+    }
+    return null; // pool full — skip this spawn, never allocate
+  }
+
+  void _burst(double x, double y) {
+    for (var i = 0; i < 6 && _sparks.length < 20; i++) {
+      _sparks.add(Offset(x + i * 6 - 15, y));
+    }
+  }
+
+  @override
+  void render(Canvas canvas) {
+    final paint = Paint();
+    final palette = controller.route.palette;
+    // Sky + road.
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, size.x, size.y),
+      Paint()..color = Color(palette.$1),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(0, size.y * 0.32, size.x, size.y * 0.62),
+      Paint()..color = Color(palette.$2),
+    );
+    // Lane dashes.
+    paint.color = Colors.white.withOpacity(0.5);
+    for (var lane = 0; lane < 3; lane++) {
+      final y = laneY(lane, size);
+      for (var x = 0.0; x < size.x; x += 48) {
+        canvas.drawRect(Rect.fromLTWH(x, y + size.y * 0.09, 24, 3), paint);
+      }
+    }
+    // Entities.
+    for (final e in _pool) {
+      if (!e.active) continue;
+      final y = laneY(e.lane, size);
+      final w = size.x * 0.09;
+      final h = size.y * 0.07;
+      final rect = Rect.fromCenter(
+        center: Offset(e.x, y),
+        width: w,
+        height: h,
+      );
+      paint.color = switch (e.kind) {
+        _Kind.car => const Color(0xFF1565C0),
+        _Kind.bus => const Color(0xFF2E7D32),
+        _Kind.barricade => const Color(0xFFFF6F00),
+        _Kind.pothole => const Color(0xFF212121),
+        _Kind.banner => const Color(0xFF6A1B9A),
+        _Kind.fare => const Color(0xFFFFD600),
+        _Kind.shield => const Color(0xFF00ACC1),
+        _Kind.magnet => const Color(0xFFE91E63),
+      };
+      if (e.kind == _Kind.fare) {
+        canvas.drawCircle(Offset(e.x, y), w * 0.35, paint);
+      } else if (e.kind == _Kind.pothole) {
+        canvas.drawOval(
+          Rect.fromCenter(center: Offset(e.x, y + h * 0.4), width: w, height: h * 0.4),
+          paint,
+        );
+      } else {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(rect, const Radius.circular(6)),
+          paint,
+        );
+      }
+    }
+    // Rickshaw (yellow-black auto, drawn — no asset in v1).
+    final rx = size.x * 0.18;
+    final ry = laneY(game.lane, size) - game.jumpOffset;
+    final rh = game.isSliding ? size.y * 0.04 : size.y * 0.075;
+    paint.color = const Color(0xFFFFD600);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: Offset(rx, ry),
+          width: size.x * 0.11,
+          height: rh,
+        ),
+        const Radius.circular(8),
+      ),
+      paint,
+    );
+    paint.color = Colors.black;
+    canvas.drawRect(
+      Rect.fromCenter(
+        center: Offset(rx, ry),
+        width: size.x * 0.11,
+        height: 4,
+      ),
+      paint,
+    );
+    // Sparks.
+    paint.color = Colors.amber;
+    for (final s in _sparks) {
+      canvas.drawCircle(s, 3, paint);
+    }
+  }
+}
