@@ -1,0 +1,30 @@
+# Godot 4 — generated / local files. Do not commit these.
+.godot/
+*.godot.imported
+export/
+*.apk
+*.aab
+*.ipa
+*.pck
+*.exe
+*.zip
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Local Godot editor settings (per-machine)
+editor_settings-4.*.tres
+
+# Android export artefacts (generated at export time)
+android/
+*.keystore
+*.jks
+
+# Never commit secrets. No passwords, tokens, API keys or
+# keystores belong in this repo — ever.
+*.env
+credentials.json
+secrets.*

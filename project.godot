@@ -1,0 +1,48 @@
+; Engine configuration file.
+; Auto Rickshaw Rush — Godot 4, 3D endless runner, mobile-first.
+; Target: Godot 4.4+ (Jolt is built in from 4.4, default for new
+; 3D projects from 4.6). Open this folder in Godot 4.4 or later.
+;
+; NOTE: Godot is not installed on this workspace VM, so this
+; project has not been opened in the editor yet. The scripts are
+; written against the Godot 4 GDScript API and are a working
+; skeleton, not a finished game. First open in the editor will
+; generate .godot/ (import cache — git-ignored).
+
+config_version=5
+
+[application]
+
+config/name="Auto Rickshaw Rush"
+config/description="Indian endless runner. Drive an auto-rickshaw through endless Mumbai streets — dodge traffic, jump speed-breakers, collect fares, chain near-misses for a combo until one crash ends the run."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/resizable=true
+window/handheld/orientation=1
+; Portrait, phone-first. 3D runner, camera behind the rickshaw.
+
+[physics]
+
+; Jolt Physics is the 3D physics engine here — the same engine
+; used in Horizon Forbidden West / Death Stranding 2, built
+; into Godot (4.4 experimental, 4.6 default for new 3D projects).
+; Do NOT clone jrouwe/JoltPhysics into this project; Godot
+; already ships it. See docs/THIRD_PARTY_REPOS.md.
+3d/physics_engine="Jolt Physics"
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+; gl_compatibility keeps the game running on low-end Android
+; (Helio G-series, 2-3 GB RAM). A 3D runner is already the
+; heaviest of the three game concepts — do not ship it on a
+; renderer low-end phones cannot run. Target <50 MB if 3D,
+; and test on a sub-Rs.10,000 phone before any launch.
