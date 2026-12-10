@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" role="img" aria-label="Scooter with rider, front facing left">
+  <!-- Auto Rickshaw Rush — traffic scooter. Flat bold style, faces left. No text in image. -->
+  <rect x="14" y="140" width="232" height="8" rx="4" fill="#000" opacity="0.12"/>
+  <!-- wheels -->
+  <circle cx="58" cy="124" r="20" fill="#1b1b1b"/>
+  <circle cx="58" cy="124" r="9" fill="#90a4ae"/>
+  <circle cx="58" cy="124" r="3.5" fill="#1b1b1b"/>
+  <circle cx="196" cy="124" r="20" fill="#1b1b1b"/>
+  <circle cx="196" cy="124" r="9" fill="#90a4ae"/>
+  <circle cx="196" cy="124" r="3.5" fill="#1b1b1b"/>
+  <!-- body: teal scooter -->
+  <path d="M36 118 Q30 116 32 106 L38 84 Q40 74 52 74 L66 74 Q74 74 76 82 L80 100 L150 100 Q170 100 176 112 L182 124 L150 124 L150 118 L80 118 L78 124 L48 124 Q38 124 36 118 Z" fill="#00838f"/>
+  <path d="M38 84 Q40 74 52 74 L66 74 Q74 74 76 82 L78 92 L44 92 Z" fill="#4dd0e1"/>
+  <!-- seat -->
+  <path d="M150 100 L176 96 Q186 95 188 102 L190 110 L150 110 Z" fill="#3e2723"/>
+  <!-- handlebar + mirror -->
+  <path d="M40 82 L28 62" stroke="#37474f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M28 62 L46 58" stroke="#37474f" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="48" cy="56" r="5" fill="#37474f"/>
+  <!-- headlight -->
+  <circle cx="34" cy="96" r="7" fill="#fffde7"/>
+  <circle cx="34" cy="96" r="3.5" fill="#ffd600"/>
+  <!-- rider: leg + torso + helmet -->
+  <path d="M150 96 L138 60 Q136 50 146 48 L158 46 Q166 46 168 54 L176 96 Z" fill="#e91e63"/>
+  <circle cx="152" cy="38" r="13" fill="#ff8f00"/>
+  <path d="M140 36 A13 13 0 0 1 164 36 L164 30 A13 13 0 0 0 140 30 Z" fill="#ff8f00"/>
+  <path d="M138 62 L168 62" stroke="#ad1457" stroke-width="4" stroke-linecap="round"/>
+  <!-- exhaust -->
+  <rect x="186" y="112" width="22" height="8" rx="4" fill="#90a4ae"/>
+</svg>

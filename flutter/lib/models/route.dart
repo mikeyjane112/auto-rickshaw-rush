@@ -23,14 +23,25 @@ class RouteInfo {
         _ => (0xFFFFCC80, 0xFF3E2723), // Marine Drive sunset
       };
 
+  /// The time of day the base background art shows.
+  /// Marine Drive is a sunset; the others are day.
+  String get defaultTimeOfDay => switch (id) {
+        'marine_drive' => 'sunset',
+        _ => 'day',
+      };
+
   /// Regenerated background art for this route
   /// (assets/sprites/bg-<route>.svg, see ../../assets/README.md).
-  String get backgroundAsset => switch (id) {
-        'old_delhi' => 'sprites/bg-old-delhi.svg',
-        'chennai_beach' => 'sprites/bg-chennai-beach.svg',
-        'jaipur_pink' => 'sprites/bg-jaipur-pink.svg',
-        _ => 'sprites/bg-marine-drive.svg',
-      };
+  String get backgroundAsset => backgroundAssetFor(defaultTimeOfDay);
+
+  /// Background for a chosen time of day ('day' / 'sunset' /
+  /// 'night'). The canonical time uses the base file; the other
+  /// two use the variant sibling (same composition, different
+  /// light) — 12 backgrounds across the 4 routes.
+  String backgroundAssetFor(String timeOfDay) {
+    if (timeOfDay == defaultTimeOfDay) return backgroundAsset;
+    return 'sprites/bg-$id-$timeOfDay.svg';
+  }
 }
 
 const routes = <RouteInfo>[

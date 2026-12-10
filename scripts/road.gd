@@ -18,18 +18,38 @@ const LANE_WIDTH: float = 3.0
 ## Road + backdrop art — regenerated flat sprites
 ## (assets/sprites/*.svg, see assets/README.md). The road tile
 ## textures each segment; the route backdrop is one big
-## unshaded quad far down the road, swapped per route.
+## unshaded quad far down the road, swapped per route AND per
+## time of day (day / sunset / night variants per route).
+## The base file is the route's canonical time (Marine Drive
+## is sunset, the others are day); the other two times are
+## -day / -sunset / -night siblings of the same composition.
 const ROAD_TEXTURE: Texture2D = preload("res://assets/sprites/road-tile.svg")
 const ROUTE_BACKDROPS: Dictionary = {
 	"marine_drive": preload("res://assets/sprites/bg-marine-drive.svg"),
+	"marine_drive-day": preload("res://assets/sprites/bg-marine-drive-day.svg"),
+	"marine_drive-night": preload("res://assets/sprites/bg-marine-drive-night.svg"),
 	"old_delhi": preload("res://assets/sprites/bg-old-delhi.svg"),
+	"old_delhi-sunset": preload("res://assets/sprites/bg-old-delhi-sunset.svg"),
+	"old_delhi-night": preload("res://assets/sprites/bg-old-delhi-night.svg"),
 	"chennai_beach": preload("res://assets/sprites/bg-chennai-beach.svg"),
+	"chennai_beach-sunset": preload("res://assets/sprites/bg-chennai-beach-sunset.svg"),
+	"chennai_beach-night": preload("res://assets/sprites/bg-chennai-beach-night.svg"),
 	"jaipur_pink": preload("res://assets/sprites/bg-jaipur-pink.svg"),
+	"jaipur_pink-sunset": preload("res://assets/sprites/bg-jaipur-pink-sunset.svg"),
+	"jaipur_pink-night": preload("res://assets/sprites/bg-jaipur-pink-night.svg"),
+}
+const CANONICAL_TIME: Dictionary = {
+	"marine_drive": "sunset",
+	"old_delhi": "day",
+	"chennai_beach": "day",
+	"jaipur_pink": "day",
 }
 
 var segments: Array[Node3D] = []
 var speed: float = 0.0
 var _backdrop: MeshInstance3D
+var _route_id: String = "marine_drive"
+var _time_of_day: String = "sunset"
 
 
 func _ready() -> void:
@@ -48,9 +68,30 @@ func _ready() -> void:
 
 
 ## Swap the city backdrop (route ids from data/routes.json).
-func set_route(route_id: String) -> void:
+## time_of_day is "day", "sunset" or "night". The canonical
+## time uses the base file; the other two use the variant
+## sibling (same composition, different light).
+func set_route(route_id: String, time_of_day: String = "") -> void:
 	if not ROUTE_BACKDROPS.has(route_id):
 		return
+	_route_id = route_id
+	if time_of_day != "":
+		_time_of_day = time_of_day
+	_apply_backdrop()
+
+
+func set_time_of_day(time_of_day: String) -> void:
+	if time_of_day != _time_of_day:
+		_time_of_day = time_of_day
+		_apply_backdrop()
+
+
+func _apply_backdrop() -> void:
+	var key: String = _route_id
+	if _time_of_day != CANONICAL_TIME.get(_route_id, "day"):
+		key = _route_id + "-" + _time_of_day
+	if not ROUTE_BACKDROPS.has(key):
+		key = _route_id
 	if _backdrop != null:
 		_backdrop.queue_free()
 	_backdrop = MeshInstance3D.new()
@@ -59,7 +100,7 @@ func set_route(route_id: String) -> void:
 	_backdrop.mesh = quad
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_texture = ROUTE_BACKDROPS[route_id]
+	mat.albedo_texture = ROUTE_BACKDROPS[key]
 	_backdrop.material_override = mat
 	_backdrop.position = Vector3(0, 12.0, -150.0)
 	add_child(_backdrop)

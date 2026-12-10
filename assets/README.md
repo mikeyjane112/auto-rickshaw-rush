@@ -51,31 +51,42 @@ backgrounds at 1200px, road tile at 480px.
 | `rickshaw-green-cream.svg` | Player, Green-Cream Deluxe (Garage) |
 | `rickshaw-festival.svg` | Player, Festival Special (Garage) |
 | `car.svg` / `bus.svg` / `truck.svg` | Traffic, faces left (oncoming) |
+| `taxi.svg` / `scooter.svg` / `tempo.svg` | More traffic — kaali-peeli taxi, scooter + rider, goods tempo |
 | `barricade.svg` | Obstacle — change lane |
 | `pothole.svg` | Obstacle — jump it |
 | `banner.svg` | Obstacle — slide under it |
 | `coin.svg` | Fare pickup (₹) |
 | `shield.svg` / `magnet.svg` | Power-ups (Garage: Shield Chassis, Fare Magnet) |
 | `road-tile.svg` | Godot road segment texture |
-| `bg-marine-drive.svg` | Route: Marine Drive, Mumbai |
-| `bg-old-delhi.svg` | Route: Old Delhi lanes |
-| `bg-chennai-beach.svg` | Route: Chennai beach road |
-| `bg-jaipur-pink.svg` | Route: Jaipur Pink City |
+| `bg-marine-drive.svg` | Route: Marine Drive, Mumbai (canonical: sunset) |
+| `bg-old-delhi.svg` | Route: Old Delhi lanes (canonical: day) |
+| `bg-chennai-beach.svg` | Route: Chennai beach road (canonical: day) |
+| `bg-jaipur-pink.svg` | Route: Jaipur Pink City (canonical: day) |
+| `bg-<route>-day.svg` / `-sunset.svg` / `-night.svg` | Time-of-day variants — 12 backgrounds across 4 routes. Same composition, different light; generated from the base files by `assets/tools/gen-variants.py` (exact colour swaps, re-run it after editing a base). |
 | `icon-play.svg` / `icon-garage.svg` / `icon-route.svg` | Menu / Garage / route icons |
 
 ## Where they are wired
 
 - **Godot:** `scripts/rickshaw.gd` (Sprite3D, paint variant —
   preloads the `.svg` directly), `scripts/traffic.gd`
-  (Sprite3D by kind), `scripts/road.gd` (road texture + route
-  backdrop), `scripts/spawner.gd` (picks car/bus/truck),
+  (Sprite3D by kind — car/bus/truck/taxi/scooter/tempo),
+  `scripts/road.gd` (road texture + route backdrop, swapped
+  per route AND per time of day via `set_route()` /
+  `set_time_of_day()`), `scripts/spawner.gd` (traffic mix),
   `scripts/main.gd` (swipe / tap / keyboard input).
+  `project.godot` uses orientation sensor + stretch expand,
+  so portrait and landscape both fill the screen.
 - **Flutter:** `flutter/lib/game/runner_game.dart` decodes the
   SVGs with `vector_graphics` `loadPicture` and draws them
   with `canvas.drawPicture`; menu icons are `SvgPicture`
   widgets. SVGs live in `flutter/assets/sprites/` (copies of
   the sources above) and are declared in `pubspec.yaml`.
   Flat-shape drawing stays as the fallback if a picture
-  fails to load.
+  fails to load. Time of day lives in `RunController`
+  (`selectTimeOfDay`); the home screen has a Day/Sunset/Night
+  picker, a Drivers picker, and a banked-fares / best-distance
+  stats row. The game screen reflows in landscape (road left,
+  controls in a side column) and shrinks chip text on 320px
+  phones.
 - **Web preview:** the artifact inlines the same SVG art (single-file
   build), so the preview matches the repo assets.

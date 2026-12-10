@@ -24,6 +24,9 @@ const KIND_TEXTURES: Dictionary = {
 	"car": preload("res://assets/sprites/car.svg"),
 	"bus": preload("res://assets/sprites/bus.svg"),
 	"truck": preload("res://assets/sprites/truck.svg"),
+	"taxi": preload("res://assets/sprites/taxi.svg"),
+	"scooter": preload("res://assets/sprites/scooter.svg"),
+	"tempo": preload("res://assets/sprites/tempo.svg"),
 }
 
 var vehicle_speed: float = 6.0

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Jaipur Pink City with Hawa Mahal facade">
+  <!-- Auto Rickshaw Rush — route background: Jaipur Pink — sunset City. Pink sky, Hawa Mahal facade silhouette. No text in image. -->
+  <defs>
+    <linearGradient id="skyJ" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a1b5e"/><stop offset="0.6" stop-color="#c62828"/><stop offset="1" stop-color="#ff8f00"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#skyJ)"/>
+  <circle cx="200" cy="120" r="56" fill="#ffcc80" opacity="0.9"/>
+  <g fill="#ffffff" opacity="0.5">
+    <ellipse cx="700" cy="90" rx="80" ry="14"/><ellipse cx="980" cy="130" rx="70" ry="12"/>
+  </g>
+  <!-- Hawa Mahal facade -->
+  <g fill="#d81b60">
+    <rect x="380" y="180" width="440" height="320"/>
+    <path d="M380 180 L420 120 L460 180 Z"/><path d="M500 180 L540 110 L580 180 Z"/><path d="M620 180 L660 120 L700 180 Z"/><path d="M740 180 L780 120 L820 180 Z"/>
+    <circle cx="440" cy="112" r="10"/><circle cx="560" cy="102" r="10"/><circle cx="680" cy="112" r="10"/>
+  </g>
+  <!-- arched windows, rows -->
+  <g fill="#880e4f">
+    <path d="M410 220 Q420 200 430 220 L430 250 L410 250 Z"/><path d="M470 220 Q480 200 490 220 L490 250 L470 250 Z"/>
+    <path d="M530 220 Q540 200 550 220 L550 250 L530 250 Z"/><path d="M590 220 Q600 200 610 220 L610 250 L590 250 Z"/>
+    <path d="M650 220 Q660 200 670 220 L670 250 L650 250 Z"/><path d="M710 220 Q720 200 730 220 L730 250 L710 250 Z"/>
+    <path d="M770 220 Q780 200 790 220 L790 250 L770 250 Z"/>
+    <path d="M410 290 Q420 270 430 290 L430 320 L410 320 Z"/><path d="M470 290 Q480 270 490 290 L490 320 L470 320 Z"/>
+    <path d="M530 290 Q540 270 550 290 L550 320 L530 320 Z"/><path d="M590 290 Q600 270 610 290 L610 320 L590 320 Z"/>
+    <path d="M650 290 Q660 270 670 290 L670 320 L650 320 Z"/><path d="M710 290 Q720 270 730 290 L730 320 L710 320 Z"/>
+    <path d="M770 290 Q780 270 790 290 L790 320 L770 320 Z"/>
+    <path d="M470 370 Q480 350 490 370 L490 400 L470 400 Z"/><path d="M590 370 Q600 350 610 370 L610 400 L590 400 Z"/><path d="M710 370 Q720 350 730 370 L730 400 L710 400 Z"/>
+  </g>
+  <!-- side buildings -->
+  <g fill="#c2185b">
+    <rect x="120" y="330" width="140" height="170"/><rect x="940" y="330" width="140" height="170"/>
+    <path d="M120 330 L190 290 L260 330 Z"/><path d="M940 330 L1010 290 L1080 330 Z"/>
+  </g>
+  <g fill="#880e4f">
+    <rect x="150" y="360" width="16" height="26" rx="8"/><rect x="200" y="360" width="16" height="26" rx="8"/>
+    <rect x="970" y="360" width="16" height="26" rx="8"/><rect x="1020" y="360" width="16" height="26" rx="8"/>
+  </g>
+  <!-- trees -->
+  <g fill="#1b5e20"><circle cx="60" cy="470" r="42"/><circle cx="1140" cy="470" r="42"/></g>
+  <rect x="54" y="500" width="12" height="60" fill="#5d4037"/>
+  <rect x="1134" y="500" width="12" height="60" fill="#5d4037"/>
+  <!-- kites in the sky + marigold garland on the facade -->
+  <g>
+    <polygon points="250,110 268,132 250,154 232,132" fill="#e91e63"/>
+    <path d="M250 154 Q258 176 248 196" stroke="#5d4037" stroke-width="3" fill="none"/>
+    <polygon points="950,90 966,110 950,130 934,110" fill="#00acc1"/>
+    <path d="M950 130 Q958 150 950 168" stroke="#5d4037" stroke-width="3" fill="none"/>
+    <polygon points="620,50 634,68 620,86 606,68" fill="#ffd600"/>
+    <path d="M620 86 Q628 104 620 120" stroke="#5d4037" stroke-width="3" fill="none"/>
+  </g>
+  <g fill="#ff8f00">
+    <circle cx="400" cy="184" r="6"/><circle cx="430" cy="184" r="6"/><circle cx="460" cy="184" r="6"/><circle cx="490" cy="184" r="6"/>
+    <circle cx="520" cy="184" r="6"/><circle cx="550" cy="184" r="6"/><circle cx="580" cy="184" r="6"/><circle cx="610" cy="184" r="6"/>
+    <circle cx="640" cy="184" r="6"/><circle cx="670" cy="184" r="6"/><circle cx="700" cy="184" r="6"/><circle cx="730" cy="184" r="6"/>
+    <circle cx="760" cy="184" r="6"/><circle cx="790" cy="184" r="6"/>
+  </g>
+  <g fill="#ffd600">
+    <circle cx="415" cy="184" r="3.5"/><circle cx="445" cy="184" r="3.5"/><circle cx="475" cy="184" r="3.5"/><circle cx="505" cy="184" r="3.5"/>
+    <circle cx="535" cy="184" r="3.5"/><circle cx="565" cy="184" r="3.5"/><circle cx="595" cy="184" r="3.5"/><circle cx="625" cy="184" r="3.5"/>
+    <circle cx="655" cy="184" r="3.5"/><circle cx="685" cy="184" r="3.5"/><circle cx="715" cy="184" r="3.5"/><circle cx="745" cy="184" r="3.5"/>
+    <circle cx="775" cy="184" r="3.5"/>
+  </g>
+  <!-- road foreground -->
+  <rect x="0" y="500" width="1200" height="100" fill="#3e2723"/>
+  <rect x="0" y="500" width="1200" height="8" fill="#ffe082"/>
+  <g fill="#ffd600"><rect x="60" y="544" width="60" height="9" rx="4"/><rect x="220" y="544" width="60" height="9" rx="4"/><rect x="380" y="544" width="60" height="9" rx="4"/><rect x="540" y="544" width="60" height="9" rx="4"/><rect x="700" y="544" width="60" height="9" rx="4"/><rect x="860" y="544" width="60" height="9" rx="4"/><rect x="1020" y="544" width="60" height="9" rx="4"/></g>
+</svg>

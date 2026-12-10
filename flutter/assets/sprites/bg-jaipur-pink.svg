@@ -41,6 +41,27 @@
   <g fill="#2e7d32"><circle cx="60" cy="470" r="42"/><circle cx="1140" cy="470" r="42"/></g>
   <rect x="54" y="500" width="12" height="60" fill="#5d4037"/>
   <rect x="1134" y="500" width="12" height="60" fill="#5d4037"/>
+  <!-- kites in the sky + marigold garland on the facade -->
+  <g>
+    <polygon points="250,110 268,132 250,154 232,132" fill="#e91e63"/>
+    <path d="M250 154 Q258 176 248 196" stroke="#5d4037" stroke-width="3" fill="none"/>
+    <polygon points="950,90 966,110 950,130 934,110" fill="#00acc1"/>
+    <path d="M950 130 Q958 150 950 168" stroke="#5d4037" stroke-width="3" fill="none"/>
+    <polygon points="620,50 634,68 620,86 606,68" fill="#ffd600"/>
+    <path d="M620 86 Q628 104 620 120" stroke="#5d4037" stroke-width="3" fill="none"/>
+  </g>
+  <g fill="#ff8f00">
+    <circle cx="400" cy="184" r="6"/><circle cx="430" cy="184" r="6"/><circle cx="460" cy="184" r="6"/><circle cx="490" cy="184" r="6"/>
+    <circle cx="520" cy="184" r="6"/><circle cx="550" cy="184" r="6"/><circle cx="580" cy="184" r="6"/><circle cx="610" cy="184" r="6"/>
+    <circle cx="640" cy="184" r="6"/><circle cx="670" cy="184" r="6"/><circle cx="700" cy="184" r="6"/><circle cx="730" cy="184" r="6"/>
+    <circle cx="760" cy="184" r="6"/><circle cx="790" cy="184" r="6"/>
+  </g>
+  <g fill="#ffd600">
+    <circle cx="415" cy="184" r="3.5"/><circle cx="445" cy="184" r="3.5"/><circle cx="475" cy="184" r="3.5"/><circle cx="505" cy="184" r="3.5"/>
+    <circle cx="535" cy="184" r="3.5"/><circle cx="565" cy="184" r="3.5"/><circle cx="595" cy="184" r="3.5"/><circle cx="625" cy="184" r="3.5"/>
+    <circle cx="655" cy="184" r="3.5"/><circle cx="685" cy="184" r="3.5"/><circle cx="715" cy="184" r="3.5"/><circle cx="745" cy="184" r="3.5"/>
+    <circle cx="775" cy="184" r="3.5"/>
+  </g>
   <!-- road foreground -->
   <rect x="0" y="500" width="1200" height="100" fill="#3e2723"/>
   <rect x="0" y="500" width="1200" height="8" fill="#ffe082"/>

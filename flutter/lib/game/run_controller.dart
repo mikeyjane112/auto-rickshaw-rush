@@ -18,6 +18,23 @@ class RunController extends ChangeNotifier {
   RickshawInfo rickshaw = rickshaws.first;
   String driverId = 'raju';
 
+  /// Time of day for the run ('day' / 'sunset' / 'night').
+  /// Cosmetic only — same roads, same traffic, same scoring.
+  /// Defaults to the selected route's canonical time.
+  String timeOfDay = routes.first.defaultTimeOfDay;
+
+  void selectTimeOfDay(String t) {
+    if (t != 'day' && t != 'sunset' && t != 'night') return;
+    timeOfDay = t;
+    notifyListeners();
+  }
+
+  void selectDriver(String id) {
+    if (!drivers.any((d) => d.id == id)) return;
+    driverId = id;
+    notifyListeners();
+  }
+
   final Set<String> ownedGarage = {};
   bool shieldActive = false;
   bool magnetActive = false;
@@ -40,6 +57,9 @@ class RunController extends ChangeNotifier {
   void selectRoute(RouteInfo r) {
     if (state.bankedFares < r.unlockFares && r.unlockFares > 0) return;
     route = r;
+    // A new route resets the light to its canonical time, so
+    // the background always matches the route's own art.
+    timeOfDay = r.defaultTimeOfDay;
     notifyListeners();
   }
 

@@ -24,14 +24,15 @@ config/icon="res://icon.svg"
 window/size/viewport_width=720
 window/size/viewport_height=1280
 window/size/resizable=true
-window/handheld/orientation=1
+window/handheld/orientation=6
 window/size/stretch/mode="canvas_items"
 window/size/stretch/aspect="expand"
 window/energy_saving/keep_screen_on=true
-; Portrait, phone-first. 3D runner, camera behind the rickshaw.
-; stretch=canvas_items + aspect=expand: the HUD and 3D view
-; fill tall, short and notched phones instead of letterboxing.
-; keep_screen_on: the screen must not sleep mid-run.
+; Portrait-first, but orientation=6 (sensor) lets the game
+; rotate: landscape works too, because stretch=canvas_items
+; + aspect=expand fills tall, short, wide and notched phones
+; instead of letterboxing. The 3D camera + HUD reflow to the
+; new aspect on rotation — no separate landscape scene.
 
 [input_devices]
 

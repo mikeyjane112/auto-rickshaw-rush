@@ -11,19 +11,26 @@ class Responsive {
   static bool isSmall(BuildContext context) =>
       MediaQuery.sizeOf(context).width < 400;
 
+  /// 320px phones (Galaxy Fold closed, old small Androids):
+  /// chips and labels shrink a touch so nothing overflows.
+  static bool isTiny(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 360;
+
   static bool isLarge(BuildContext context) =>
       MediaQuery.sizeOf(context).width >= 600;
 
   /// The game area: full width, capped height so HUD + controls
   /// fit below it on short phones. Returns (width, height).
-  /// The second cap reserves ~220px for the HUD, gaps, the
-  /// control row and the run-end card, so on a 360×640 phone
-  /// the controls stay on screen without scrolling.
+  /// The second cap reserves room for the HUD, gaps, the
+  /// control row and the run-end card — 220px normally, 200px
+  /// on short screens (<700px tall) so the controls stay on
+  /// screen without scrolling even on a 320×568 phone.
   static Size gameArea(BoxConstraints c) {
     final width = c.maxWidth;
+    final reserve = c.maxHeight < 700 ? 200.0 : 220.0;
     final height = math.min(
       math.min(c.maxHeight * 0.62, 620.0),
-      math.max(260.0, c.maxHeight - 220.0),
+      math.max(240.0, c.maxHeight - reserve),
     );
     return Size(width, height);
   }

@@ -45,6 +45,12 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
+  String _timeLabel(String t) => switch (t) {
+        'day' => 'Day',
+        'night' => 'Night',
+        _ => 'Sunset',
+      };
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,9 +58,12 @@ class _GameScreenState extends State<GameScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Text(
-          widget.controller.route.name,
-          style: const TextStyle(color: Colors.white),
+        title: ListenableBuilder(
+          listenable: widget.controller,
+          builder: (context, _) => Text(
+            '${widget.controller.route.name} • ${_timeLabel(widget.controller.timeOfDay)}',
+            style: const TextStyle(color: Colors.white),
+          ),
         ),
         actions: [
           IconButton(
@@ -70,6 +79,11 @@ class _GameScreenState extends State<GameScreen> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
+            // Landscape: road on the left, controls in a side
+            // column on the right. Portrait: the classic stack.
+            if (constraints.maxWidth > constraints.maxHeight) {
+              return _landscape();
+            }
             final area = Responsive.gameArea(constraints);
             return Column(
               children: [
@@ -96,6 +110,49 @@ class _GameScreenState extends State<GameScreen> {
           },
         ),
       ),
+    );
+  }
+
+  /// Landscape layout: the Flame game flexes to the space left
+  /// after the HUD, so it never overflows a short screen; the
+  /// controls live in a 150px side column, each still 56px tall.
+  Widget _landscape() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            children: [
+              _Hud(controller: widget.controller),
+              const SizedBox(height: 8),
+              Expanded(
+                child: GestureDetector(
+                  onHorizontalDragEnd: _onSwipe,
+                  onVerticalDragEnd: _onSwipe,
+                  onTap: () => _game.jump(),
+                  child: RepaintBoundary(
+                    child: GameWidget(game: _game),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        SizedBox(
+          width: 150,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Controls(game: _game, axis: Axis.vertical),
+                const SizedBox(height: 8),
+                _RunEnd(controller: widget.controller),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -143,16 +200,44 @@ class _Chip extends StatelessWidget {
           color: Colors.white.withOpacity(0.12),
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Text(label, style: const TextStyle(color: Colors.white)),
+        // 320px phones get 12px chip text so four chips fit.
+        child: Text(
+          label,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: Responsive.isTiny(context) ? 12 : 14,
+          ),
+        ),
       );
 }
 
 class _Controls extends StatelessWidget {
-  const _Controls({required this.game});
+  const _Controls({required this.game, this.axis = Axis.horizontal});
   final RunnerGame game;
+
+  /// Horizontal: buttons share the width in a row (portrait).
+  /// Vertical: buttons stack full-width (landscape side column).
+  final Axis axis;
 
   @override
   Widget build(BuildContext context) {
+    final buttons = [
+      _ControlButton(label: '◀', onPressed: game.moveLeft),
+      _ControlButton(label: '▲ Jump', onPressed: game.jump),
+      _ControlButton(label: '▼ Slide', onPressed: game.slide),
+      _ControlButton(label: '▶', onPressed: game.moveRight),
+    ];
+    if (axis == Axis.vertical) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < buttons.length; i++) ...[
+            if (i > 0) const SizedBox(height: 8),
+            buttons[i],
+          ],
+        ],
+      );
+    }
     // Expanded buttons share the width evenly: on a 360px phone
     // each is ~78px wide and 56px tall, labels scale down
     // instead of overflowing.
@@ -160,13 +245,10 @@ class _Controls extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
-          Expanded(child: _ControlButton(label: '◀', onPressed: game.moveLeft)),
-          const SizedBox(width: 8),
-          Expanded(child: _ControlButton(label: '▲ Jump', onPressed: game.jump)),
-          const SizedBox(width: 8),
-          Expanded(child: _ControlButton(label: '▼ Slide', onPressed: game.slide)),
-          const SizedBox(width: 8),
-          Expanded(child: _ControlButton(label: '▶', onPressed: game.moveRight)),
+          for (var i = 0; i < buttons.length; i++) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(child: buttons[i]),
+          ],
         ],
       ),
     );

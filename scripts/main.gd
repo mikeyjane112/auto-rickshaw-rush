@@ -41,10 +41,11 @@ func _ready() -> void:
 	effects = RushEffects.new()
 	add_child(effects)
 	rickshaw.crashed.connect(_on_crash)
-	# Default look: Marine Drive route, Yellow-Black Classic.
+	# Default look: Marine Drive route at sunset, Yellow-Black Classic.
 	# The Garage / route picker swaps these via set_route()
-	# and rickshaw.set_paint() — same ids as data/*.json.
-	road.set_route("marine_drive")
+	# (route + time of day) and rickshaw.set_paint() — same ids
+	# as data/*.json.
+	road.set_route("marine_drive", "sunset")
 	rickshaw.set_paint("yellow_black")
 	state.start_run()
 	print("Auto Rickshaw Rush ready. Twist not built yet — see README.md.")

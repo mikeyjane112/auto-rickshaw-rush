@@ -45,6 +45,18 @@
       <path d="M428 330 Q396 262 428 246 Q434 296 428 330 Z"/>
     </g>
   </g>
+  <!-- fishing boats + beach umbrella -->
+  <g>
+    <path d="M830 410 L900 410 L890 428 L840 428 Z" fill="#6d4c41"/>
+    <path d="M865 410 L865 372 L895 408 Z" fill="#fff3e0"/>
+    <path d="M1030 450 L1090 450 L1082 466 L1038 466 Z" fill="#6d4c41"/>
+    <path d="M1060 450 L1060 420 L1082 448 Z" fill="#ff8f00"/>
+  </g>
+  <g>
+    <path d="M740 470 L740 420" stroke="#6d4c41" stroke-width="6" stroke-linecap="round"/>
+    <path d="M700 420 Q740 388 780 420 Z" fill="#e91e63"/>
+    <path d="M720 420 Q740 400 760 420 Z" fill="#ffd600"/>
+  </g>
   <!-- road foreground -->
   <rect x="0" y="500" width="1200" height="100" fill="#3e2723"/>
   <rect x="0" y="500" width="1200" height="8" fill="#ffe082"/>

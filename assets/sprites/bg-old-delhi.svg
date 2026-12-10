@@ -42,6 +42,19 @@
   </g>
   <rect x="72" y="500" width="12" height="60" fill="#5d4037"/>
   <rect x="1112" y="500" width="12" height="60" fill="#5d4037"/>
+  <!-- market awnings + hanging lanterns at the fort base -->
+  <g>
+    <path d="M220 470 L340 470 L330 500 L230 500 Z" fill="#ff8f00"/>
+    <path d="M250 470 L260 500 M280 470 L285 500 M310 470 L305 500" stroke="#e65100" stroke-width="5"/>
+    <path d="M520 470 L640 470 L630 500 L530 500 Z" fill="#2e7d32"/>
+    <path d="M550 470 L560 500 M580 470 L585 500 M610 470 L605 500" stroke="#1b5e20" stroke-width="5"/>
+    <path d="M820 470 L940 470 L930 500 L830 500 Z" fill="#e91e63"/>
+    <path d="M850 470 L860 500 M880 470 L885 500 M910 470 L905 500" stroke="#ad1457" stroke-width="5"/>
+  </g>
+  <g>
+    <path d="M480 380 L480 350 M690 380 L690 350 M840 380 L840 350" stroke="#5d4037" stroke-width="3"/>
+    <circle cx="480" cy="360" r="10" fill="#ff8f00"/><circle cx="690" cy="360" r="10" fill="#ffd600"/><circle cx="840" cy="360" r="10" fill="#ff8f00"/>
+  </g>
   <!-- road foreground -->
   <rect x="0" y="500" width="1200" height="100" fill="#3e2723"/>
   <rect x="0" y="500" width="1200" height="8" fill="#ffe082"/>

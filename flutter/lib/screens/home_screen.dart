@@ -6,7 +6,8 @@ import '../models/route.dart';
 import '../utils/responsive.dart';
 import 'game_screen.dart';
 
-/// Home: play, route picker, Garage, rickshaw picker.
+/// Home: play, route + time-of-day picker, Garage, rickshaw
+/// and driver pickers, banked-fares / best-distance stats.
 /// All const widgets where possible; nothing animates per frame.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.controller});
@@ -48,6 +49,10 @@ class HomeScreen extends StatelessWidget {
                     style: TextStyle(color: Colors.white70),
                     textAlign: TextAlign.center,
                   ),
+                  const SizedBox(height: 12),
+                  // Banked fares + best distance — the Garage
+                  // economy and the score to beat, always visible.
+                  _StatsRow(controller: controller),
                   const SizedBox(height: 24),
                   SizedBox(
                     height: 56,
@@ -70,6 +75,9 @@ class HomeScreen extends StatelessWidget {
                   const _SectionTitle('Routes'),
                   ...routes.map((r) => _RouteRow(route: r, controller: controller)),
                   const SizedBox(height: 16),
+                  const _SectionTitle('Time of day'),
+                  _TimePicker(controller: controller),
+                  const SizedBox(height: 16),
                   const _SectionTitle('Garage — spend banked fares'),
                   ...garageItems.map(
                     (item) => _GarageRow(item: item, controller: controller),
@@ -77,23 +85,12 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   const _SectionTitle('Rickshaws'),
                   ...rickshaws.map(
-                    (r) => ListTile(
-                      leading: SvgPicture.asset(
-                        r.spriteAsset,
-                        width: 56,
-                        height: 40,
-                        fit: BoxFit.contain,
-                      ),
-                      title: Text(r.name,
-                          style: const TextStyle(color: Colors.white)),
-                      subtitle: Text(
-                        r.unlockFares == 0
-                            ? 'Top speed +${r.topSpeedBonus}'
-                            : 'Unlock: ${r.unlockFares} fares',
-                        style: const TextStyle(color: Colors.white70),
-                      ),
-                      onTap: () => controller.selectRickshaw(r),
-                    ),
+                    (r) => _RickshawRow(rickshaw: r, controller: controller),
+                  ),
+                  const SizedBox(height: 16),
+                  const _SectionTitle('Drivers'),
+                  ...drivers.map(
+                    (d) => _DriverRow(driver: d, controller: controller),
                   ),
                   if (wide) const SizedBox(height: 8),
                 ],
@@ -101,6 +98,150 @@ class HomeScreen extends StatelessWidget {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+class _StatsRow extends StatelessWidget {
+  const _StatsRow({required this.controller});
+  final RunController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final s = controller.state;
+        return Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          alignment: WrapAlignment.center,
+          children: [
+            _StatChip(label: '🪙 ${controller.bankedFares} banked'),
+            _StatChip(label: '🏆 Best ${s.bestDistance.toInt()} m'),
+            _StatChip(label: '🛺 ${controller.rickshaw.name}'),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _StatChip extends StatelessWidget {
+  const _StatChip({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.12),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: Responsive.isTiny(context) ? 12 : 14,
+          ),
+        ),
+      );
+}
+
+class _TimePicker extends StatelessWidget {
+  const _TimePicker({required this.controller});
+  final RunController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    // Day / Sunset / Night — same roads, same traffic, only
+    // the light changes (12 backgrounds across 4 routes).
+    const times = [
+      ('day', '☀️ Day'),
+      ('sunset', '🌇 Sunset'),
+      ('night', '🌙 Night'),
+    ];
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final (id, label) in times)
+            ChoiceChip(
+              label: Text(label),
+              selected: controller.timeOfDay == id,
+              onSelected: (_) => controller.selectTimeOfDay(id),
+              selectedColor: const Color(0xFFFF8F00),
+              labelStyle: TextStyle(
+                color: controller.timeOfDay == id
+                    ? Colors.white
+                    : Colors.white70,
+              ),
+              // Padded tap target: min 48px tall on any phone.
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RickshawRow extends StatelessWidget {
+  const _RickshawRow({required this.rickshaw, required this.controller});
+  final RickshawInfo rickshaw;
+  final RunController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) => ListTile(
+        leading: SvgPicture.asset(
+          rickshaw.spriteAsset,
+          width: 56,
+          height: 40,
+          fit: BoxFit.contain,
+        ),
+        title: Text(rickshaw.name,
+            style: const TextStyle(color: Colors.white)),
+        subtitle: Text(
+          rickshaw.unlockFares == 0
+              ? 'Top speed +${rickshaw.topSpeedBonus}'
+              : 'Unlock: ${rickshaw.unlockFares} fares',
+          style: const TextStyle(color: Colors.white70),
+        ),
+        trailing: controller.rickshaw.id == rickshaw.id
+            ? const Icon(Icons.check, color: Colors.amber)
+            : null,
+        onTap: () => controller.selectRickshaw(rickshaw),
+      ),
+    );
+  }
+}
+
+class _DriverRow extends StatelessWidget {
+  const _DriverRow({required this.driver, required this.controller});
+  final DriverInfo driver;
+  final RunController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) => ListTile(
+        leading: const Icon(Icons.person, color: Colors.amber),
+        title: Text(driver.name,
+            style: const TextStyle(color: Colors.white)),
+        subtitle: Text(
+          driver.bonus,
+          style: const TextStyle(color: Colors.white70),
+        ),
+        trailing: controller.driverId == driver.id
+            ? const Icon(Icons.check, color: Colors.amber)
+            : null,
+        onTap: () => controller.selectDriver(driver.id),
       ),
     );
   }

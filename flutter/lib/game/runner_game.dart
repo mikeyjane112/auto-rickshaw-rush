@@ -89,6 +89,9 @@ class RunnerGame extends FlameGame {
       'car',
       'bus',
       'truck',
+      'taxi',
+      'scooter',
+      'tempo',
       'barricade',
       'pothole',
       'banner',
@@ -96,9 +99,17 @@ class RunnerGame extends FlameGame {
       'shield',
       'magnet',
       'bg-marine-drive',
+      'bg-marine-drive-day',
+      'bg-marine-drive-night',
       'bg-old-delhi',
+      'bg-old-delhi-sunset',
+      'bg-old-delhi-night',
       'bg-chennai-beach',
+      'bg-chennai-beach-sunset',
+      'bg-chennai-beach-night',
       'bg-jaipur-pink',
+      'bg-jaipur-pink-sunset',
+      'bg-jaipur-pink-night',
     ];
     for (final name in names) {
       try {
@@ -132,7 +143,7 @@ class RunnerGame extends FlameGame {
   }
 }
 
-enum _Kind { car, bus, barricade, pothole, banner, fare, shield, magnet }
+enum _Kind { car, bus, truck, taxi, scooter, tempo, barricade, pothole, banner, fare, shield, magnet }
 
 class _Entity {
   _Entity();
@@ -149,6 +160,7 @@ class _World extends PositionComponent {
   final RunController controller;
   final RunnerGame game;
   final Spawner _spawner = Spawner();
+  final _rng = math.Random();
 
   // Fixed pools — see class doc. 24 is enough: at max speed and
   // minimum spawn interval (~0.7s) at most ~12 are on screen.
@@ -231,6 +243,10 @@ class _World extends PositionComponent {
             crash = !game.isSliding;
           case _Kind.car:
           case _Kind.bus:
+          case _Kind.truck:
+          case _Kind.taxi:
+          case _Kind.scooter:
+          case _Kind.tempo:
           case _Kind.barricade:
             crash = true;
           case _Kind.fare:
@@ -253,7 +269,12 @@ class _World extends PositionComponent {
       // lane without crashing — chains the combo (max ×8).
       if (!e.nearMissReported &&
           e.x < rickshawX &&
-          (e.kind == _Kind.car || e.kind == _Kind.bus) &&
+          (e.kind == _Kind.car ||
+              e.kind == _Kind.bus ||
+              e.kind == _Kind.truck ||
+              e.kind == _Kind.taxi ||
+              e.kind == _Kind.scooter ||
+              e.kind == _Kind.tempo) &&
           (e.lane - game.lane).abs() == 1) {
         e.nearMissReported = true;
         controller.onNearMiss();
@@ -276,10 +297,19 @@ class _World extends PositionComponent {
 
   void _spawnWave(SpawnWave wave) {
     final x = size.x + 40;
+    // Traffic mix (same weights as Godot spawner.gd): cars are
+    // common, buses and trucks rarer, taxis and scooters
+    // everywhere, tempos on delivery runs.
+    const kinds = [
+      _Kind.car, _Kind.car, _Kind.car,
+      _Kind.bus, _Kind.truck,
+      _Kind.taxi, _Kind.taxi,
+      _Kind.scooter, _Kind.tempo,
+    ];
     for (final lane in wave.blockedLanes) {
       final e = _take();
       if (e == null) return;
-      e.kind = _Kind.car;
+      e.kind = kinds[_rng.nextInt(kinds.length)];
       e.lane = lane;
       e.x = x;
     }
@@ -331,6 +361,10 @@ class _World extends PositionComponent {
   PictureInfo? _pictureFor(_Kind kind) => switch (kind) {
         _Kind.car => game.pictures['car'],
         _Kind.bus => game.pictures['bus'],
+        _Kind.truck => game.pictures['truck'],
+        _Kind.taxi => game.pictures['taxi'],
+        _Kind.scooter => game.pictures['scooter'],
+        _Kind.tempo => game.pictures['tempo'],
         _Kind.barricade => game.pictures['barricade'],
         _Kind.pothole => game.pictures['pothole'],
         _Kind.banner => game.pictures['banner'],
@@ -374,8 +408,10 @@ class _World extends PositionComponent {
   void render(Canvas canvas) {
     final paint = Paint();
     final palette = controller.route.palette;
-    // Background: route art if loaded, else the flat sky colour.
-    final bg = game.pictures[controller.route.backgroundAsset
+    // Background: route art for the chosen time of day if
+    // loaded, else the flat sky colour.
+    final bg = game.pictures[controller.route
+        .backgroundAssetFor(controller.timeOfDay)
         .split('/')
         .last
         .replaceAll('.svg', '')];
@@ -417,6 +453,10 @@ class _World extends PositionComponent {
         final sw = switch (e.kind) {
           _Kind.car => size.x * 0.17,
           _Kind.bus => size.x * 0.22,
+          _Kind.truck => size.x * 0.21,
+          _Kind.taxi => size.x * 0.17,
+          _Kind.scooter => size.x * 0.13,
+          _Kind.tempo => size.x * 0.20,
           _Kind.barricade => size.x * 0.12,
           _Kind.pothole => size.x * 0.11,
           _Kind.banner => size.x * 0.22,
@@ -436,6 +476,10 @@ class _World extends PositionComponent {
       paint.color = switch (e.kind) {
         _Kind.car => const Color(0xFF1565C0),
         _Kind.bus => const Color(0xFF2E7D32),
+        _Kind.truck => const Color(0xFFC62828),
+        _Kind.taxi => const Color(0xFF212121),
+        _Kind.scooter => const Color(0xFF00838F),
+        _Kind.tempo => const Color(0xFFECEFF1),
         _Kind.barricade => const Color(0xFFFF6F00),
         _Kind.pothole => const Color(0xFF212121),
         _Kind.banner => const Color(0xFF6A1B9A),

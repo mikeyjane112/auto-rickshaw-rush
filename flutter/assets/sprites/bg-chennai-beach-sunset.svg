@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Chennai beach road with sea, palms and lighthouse">
+  <!-- Auto Rickshaw Rush — route background: Chennai Beach — sunset Road. Midday blue sky, sea on the right, palms, lighthouse. No text in image. -->
+  <defs>
+    <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a1b5e"/><stop offset="0.7" stop-color="#c62828"/><stop offset="1" stop-color="#ff8f00"/>
+    </linearGradient>
+    <linearGradient id="seaC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e2f16"/><stop offset="1" stop-color="#5e1f0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#skyC)"/>
+  <circle cx="1020" cy="120" r="60" fill="#ffcc80"/>
+  <g fill="#ffffff" opacity="0.6">
+    <ellipse cx="260" cy="100" rx="90" ry="16"/><ellipse cx="620" cy="70" rx="70" ry="13"/>
+  </g>
+  <!-- sea, right -->
+  <path d="M760 360 Q900 340 1200 360 L1200 600 L760 600 Z" fill="url(#seaC)"/>
+  <g stroke="#ffab91" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <path d="M820 410 Q900 400 980 410"/><path d="M900 460 Q980 450 1060 460"/><path d="M820 520 Q900 512 980 520"/>
+  </g>
+  <!-- sand -->
+  <path d="M700 380 Q800 360 900 380 L900 600 L700 600 Z" fill="#e8a06a"/>
+  <!-- lighthouse -->
+  <g>
+    <rect x="950" y="180" width="54" height="220" fill="#ef5350"/>
+    <rect x="950" y="220" width="54" height="26" fill="#ffffff"/>
+    <rect x="950" y="290" width="54" height="26" fill="#ffffff"/>
+    <rect x="944" y="158" width="66" height="26" rx="6" fill="#37474f"/>
+    <circle cx="977" cy="146" r="14" fill="#ffd600"/>
+    <path d="M940 420 L1014 420 L1024 440 L930 440 Z" fill="#37474f"/>
+  </g>
+  <!-- palms -->
+  <g>
+    <path d="M180 500 Q170 380 190 300" stroke="#6d4c41" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <g fill="#1b5e20">
+      <path d="M190 300 Q120 260 90 300 Q150 300 190 300 Z"/><path d="M190 300 Q260 250 300 290 Q230 300 190 300 Z"/>
+      <path d="M190 300 Q150 220 190 200 Q200 260 190 300 Z"/><path d="M190 300 Q230 220 200 200 Q190 260 190 300 Z"/>
+    </g>
+    <circle cx="196" cy="306" r="8" fill="#4e342e"/><circle cx="180" cy="312" r="8" fill="#4e342e"/>
+  </g>
+  <g>
+    <path d="M420 500 Q410 400 428 330" stroke="#6d4c41" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <g fill="#1b5e20">
+      <path d="M428 330 Q368 296 342 330 Q398 330 428 330 Z"/><path d="M428 330 Q488 288 522 322 Q462 330 428 330 Z"/>
+      <path d="M428 330 Q396 262 428 246 Q434 296 428 330 Z"/>
+    </g>
+  </g>
+  <!-- fishing boats + beach umbrella -->
+  <g>
+    <path d="M830 410 L900 410 L890 428 L840 428 Z" fill="#6d4c41"/>
+    <path d="M865 410 L865 372 L895 408 Z" fill="#fff3e0"/>
+    <path d="M1030 450 L1090 450 L1082 466 L1038 466 Z" fill="#6d4c41"/>
+    <path d="M1060 450 L1060 420 L1082 448 Z" fill="#ff8f00"/>
+  </g>
+  <g>
+    <path d="M740 470 L740 420" stroke="#6d4c41" stroke-width="6" stroke-linecap="round"/>
+    <path d="M700 420 Q740 388 780 420 Z" fill="#e91e63"/>
+    <path d="M720 420 Q740 400 760 420 Z" fill="#ffd600"/>
+  </g>
+  <!-- road foreground -->
+  <rect x="0" y="500" width="1200" height="100" fill="#3e2723"/>
+  <rect x="0" y="500" width="1200" height="8" fill="#ffe082"/>
+  <g fill="#ffd600"><rect x="60" y="544" width="60" height="9" rx="4"/><rect x="220" y="544" width="60" height="9" rx="4"/><rect x="380" y="544" width="60" height="9" rx="4"/><rect x="540" y="544" width="60" height="9" rx="4"/><rect x="700" y="544" width="60" height="9" rx="4"/><rect x="860" y="544" width="60" height="9" rx="4"/><rect x="1020" y="544" width="60" height="9" rx="4"/></g>
+</svg>
