@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="Low overhead banner to slide under">
+  <!-- Auto Rickshaw Rush — banner obstacle (slide under it). Flat bold style. No text in image. -->
+  <rect x="8" y="112" width="304" height="6" rx="3" fill="#000" opacity="0.12"/>
+  <!-- poles -->
+  <rect x="14" y="10" width="10" height="104" rx="4" fill="#5d4037"/>
+  <rect x="296" y="10" width="10" height="104" rx="4" fill="#5d4037"/>
+  <!-- hanging banner -->
+  <rect x="24" y="26" width="272" height="46" rx="8" fill="#6a1b9a"/>
+  <rect x="24" y="26" width="272" height="12" rx="6" fill="#8e24aa"/>
+  <rect x="24" y="60" width="272" height="12" rx="6" fill="#ff8f00"/>
+  <!-- pennant flags on the wire -->
+  <g fill="#ffd600">
+    <polygon points="60,26 70,12 80,26"/>
+    <polygon points="140,26 150,12 160,26"/>
+    <polygon points="220,26 230,12 240,26"/>
+  </g>
+  <g fill="#e91e63">
+    <polygon points="100,26 110,12 120,26"/>
+    <polygon points="180,26 190,12 200,26"/>
+    <polygon points="260,26 270,12 280,26"/>
+  </g>
+  <!-- hanging straps -->
+  <rect x="40" y="14" width="6" height="14" fill="#4a148c"/>
+  <rect x="274" y="14" width="6" height="14" fill="#4a148c"/>
+</svg>

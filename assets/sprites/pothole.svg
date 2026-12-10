@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 90" role="img" aria-label="Dark pothole in the road">
+  <!-- Auto Rickshaw Rush — pothole obstacle (jump it). Flat bold style. -->
+  <ellipse cx="100" cy="48" rx="92" ry="34" fill="#3e2723"/>
+  <ellipse cx="100" cy="48" rx="80" ry="27" fill="#212121"/>
+  <ellipse cx="100" cy="48" rx="58" ry="18" fill="#000000"/>
+  <path d="M40 40 L70 48 L58 62 M140 34 L120 44 L132 60 M96 22 L100 34" stroke="#4e342e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="70" cy="36" rx="18" ry="5" fill="#424242" opacity="0.7"/>
+</svg>

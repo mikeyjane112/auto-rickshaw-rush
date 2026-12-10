@@ -5,9 +5,10 @@ extends Node3D
 ## the traffic spawner (spawner.gd) and the run state
 ## (game_state.gd) together.
 ##
-## NOT wired yet (next step in the editor): swipe / tap input.
-## Swipe left/right -> rickshaw.move_left() / move_right(),
-## swipe up -> rickshaw.jump(), swipe down -> rickshaw.slide().
+## Input (wired here, 2026-12-10): swipe left/right -> lane,
+## swipe up / tap -> jump, swipe down -> slide. Arrow keys /
+## WASD / Space do the same on desktop. Mouse drag emulates
+## a swipe so the controls can be tested without a phone.
 ## Traffic / obstacle areas call rickshaw.crash() on contact.
 ##
 ## The twist (track creator / async party / upgrade meta) is
@@ -20,6 +21,12 @@ var road: EndlessRoad
 var spawner: TrafficSpawner
 var effects: RushEffects
 var state: RunnerState
+
+## Swipe tracking: press position, evaluated on release.
+var _drag_start: Vector2 = Vector2.ZERO
+var _dragging: bool = false
+const SWIPE_MIN: float = 40.0
+const TAP_MAX: float = 24.0
 
 
 func _ready() -> void:
@@ -34,8 +41,63 @@ func _ready() -> void:
 	effects = RushEffects.new()
 	add_child(effects)
 	rickshaw.crashed.connect(_on_crash)
+	# Default look: Marine Drive route, Yellow-Black Classic.
+	# The Garage / route picker swaps these via set_route()
+	# and rickshaw.set_paint() — same ids as data/*.json.
+	road.set_route("marine_drive")
+	rickshaw.set_paint("yellow_black")
 	state.start_run()
 	print("Auto Rickshaw Rush ready. Twist not built yet — see README.md.")
+
+
+func _input(event: InputEvent) -> void:
+	if not state.is_running or not rickshaw.is_alive:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_LEFT, KEY_A:
+				rickshaw.move_left()
+			KEY_RIGHT, KEY_D:
+				rickshaw.move_right()
+			KEY_UP, KEY_W, KEY_SPACE:
+				rickshaw.jump()
+			KEY_DOWN, KEY_S:
+				rickshaw.slide()
+		return
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_drag_start = event.position
+			_dragging = true
+		elif _dragging:
+			_dragging = false
+			_apply_swipe(event.position - _drag_start)
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_drag_start = event.position
+			_dragging = true
+		elif _dragging:
+			_dragging = false
+			_apply_swipe(event.position - _drag_start)
+
+
+## A swipe is a press + release: the release delta decides.
+## Short press with almost no movement is a tap -> jump.
+func _apply_swipe(delta: Vector2) -> void:
+	if delta.length() < TAP_MAX:
+		rickshaw.jump()
+		return
+	if delta.length() < SWIPE_MIN:
+		return
+	if absf(delta.x) > absf(delta.y):
+		if delta.x < 0.0:
+			rickshaw.move_left()
+		else:
+			rickshaw.move_right()
+	elif delta.y < 0.0:
+		rickshaw.jump()
+	else:
+		rickshaw.slide()
 
 
 func _process(delta: float) -> void:

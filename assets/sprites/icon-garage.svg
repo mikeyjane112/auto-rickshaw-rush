@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Garage wrench icon">
+  <!-- Auto Rickshaw Rush — menu icon: Garage (wrench). -->
+  <circle cx="60" cy="60" r="54" fill="#1b2a4a"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#ff8f00" stroke-width="4"/>
+  <g transform="rotate(45 60 60)">
+    <path d="M60 22 A18 18 0 1 0 60 58 L60 44 L72 32 L60 22 Z" fill="#ffd600"/>
+    <rect x="54" y="52" width="12" height="44" rx="6" fill="#ffd600"/>
+  </g>
+</svg>

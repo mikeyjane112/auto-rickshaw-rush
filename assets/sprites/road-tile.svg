@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-label="Road surface tile with lane markings">
+  <!-- Auto Rickshaw Rush — road tile texture (Godot road segments). Flat bold style. -->
+  <rect width="480" height="240" fill="#3e2723"/>
+  <rect x="0" y="0" width="480" height="14" fill="#5d4037"/>
+  <rect x="0" y="226" width="480" height="14" fill="#5d4037"/>
+  <rect x="0" y="14" width="480" height="6" fill="#ffe082"/>
+  <rect x="0" y="220" width="480" height="6" fill="#ffe082"/>
+  <!-- centre dashes -->
+  <g fill="#ffd600">
+    <rect x="20" y="112" width="70" height="16" rx="4"/>
+    <rect x="130" y="112" width="70" height="16" rx="4"/>
+    <rect x="240" y="112" width="70" height="16" rx="4"/>
+    <rect x="350" y="112" width="70" height="16" rx="4"/>
+    <rect x="460" y="112" width="70" height="16" rx="4"/>
+  </g>
+  <!-- wear patches -->
+  <ellipse cx="90" cy="60" rx="46" ry="12" fill="#4e342e" opacity="0.6"/>
+  <ellipse cx="330" cy="180" rx="56" ry="12" fill="#4e342e" opacity="0.6"/>
+</svg>

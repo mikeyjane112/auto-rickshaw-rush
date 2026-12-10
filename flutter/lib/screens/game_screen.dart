@@ -110,10 +110,14 @@ class _Hud extends StatelessWidget {
       listenable: controller,
       builder: (context, _) {
         final s = controller.state;
+        // Wrap, not Row: on a 360px phone the combo chip would
+        // push a 4-chip Row past the edge and overflow.
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            alignment: WrapAlignment.center,
             children: [
               _Chip(label: '🛺 ${s.distance.toInt()} m'),
               _Chip(label: '🪙 ${s.fares} fares'),
@@ -149,14 +153,22 @@ class _Controls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        _ControlButton(label: '◀', onPressed: game.moveLeft),
-        _ControlButton(label: '▲ Jump', onPressed: game.jump),
-        _ControlButton(label: '▼ Slide', onPressed: game.slide),
-        _ControlButton(label: '▶', onPressed: game.moveRight),
-      ],
+    // Expanded buttons share the width evenly: on a 360px phone
+    // each is ~78px wide and 56px tall, labels scale down
+    // instead of overflowing.
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          Expanded(child: _ControlButton(label: '◀', onPressed: game.moveLeft)),
+          const SizedBox(width: 8),
+          Expanded(child: _ControlButton(label: '▲ Jump', onPressed: game.jump)),
+          const SizedBox(width: 8),
+          Expanded(child: _ControlButton(label: '▼ Slide', onPressed: game.slide)),
+          const SizedBox(width: 8),
+          Expanded(child: _ControlButton(label: '▶', onPressed: game.moveRight)),
+        ],
+      ),
     );
   }
 }
@@ -168,8 +180,18 @@ class _ControlButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: Responsive.minTouch,
-        child: ElevatedButton(onPressed: onPressed, child: Text(label)),
+        height: 56,
+        child: ElevatedButton(
+          onPressed: onPressed,
+          style: ElevatedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            minimumSize: const Size(0, Responsive.minTouch),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(label),
+          ),
+        ),
       );
 }
 
@@ -195,6 +217,9 @@ class _RunEnd extends StatelessWidget {
               const SizedBox(height: 8),
               ElevatedButton(
                 onPressed: () => controller.startRun(),
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(160, Responsive.minTouch),
+                ),
                 child: const Text('🔁 Run again'),
               ),
             ],

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Green-cream deluxe auto-rickshaw, side view">
+  <!-- Auto Rickshaw Rush — player rickshaw, Green-Cream Deluxe. Same geometry as Yellow-Black Classic, green/cream paint. No text in image. -->
+  <rect x="8" y="138" width="224" height="8" rx="4" fill="#000" opacity="0.12"/>
+  <circle cx="62" cy="126" r="21" fill="#1b1b1b"/>
+  <circle cx="62" cy="126" r="11" fill="#fff3d6"/>
+  <circle cx="62" cy="126" r="4" fill="#1b1b1b"/>
+  <circle cx="182" cy="126" r="21" fill="#1b1b1b"/>
+  <circle cx="182" cy="126" r="11" fill="#fff3d6"/>
+  <circle cx="182" cy="126" r="4" fill="#1b1b1b"/>
+  <path d="M28 96 Q28 88 38 88 L196 88 Q210 88 210 100 L210 112 Q210 120 200 120 L40 120 Q28 120 28 108 Z" fill="#2e7d32"/>
+  <rect x="28" y="104" width="182" height="10" fill="#fff3d6"/>
+  <!-- mudguards over the wheels -->
+  <path d="M38 118 A26 26 0 0 1 86 118 L80 118 A20 20 0 0 0 44 118 Z" fill="#1b5e20"/>
+  <path d="M158 118 A26 26 0 0 1 206 118 L200 118 A20 20 0 0 0 164 118 Z" fill="#1b5e20"/>
+  <path d="M44 88 L52 52 Q54 40 68 40 L132 40 Q146 40 150 52 L156 88 Z" fill="#fff3d6"/>
+  <path d="M52 52 Q54 40 68 40 L132 40 Q146 40 150 52 L152 58 L50 58 Z" fill="#c8e6c9"/>
+  <path d="M156 88 L162 54 Q163 46 172 46 L186 46 Q196 46 198 56 L202 88 Z" fill="#b3e5fc"/>
+  <path d="M162 54 L198 56 L200 66 L164 64 Z" fill="#e1f5fe"/>
+  <circle cx="128" cy="58" r="10" fill="#3e2723"/>
+  <path d="M112 88 Q114 68 128 68 Q142 68 144 88 Z" fill="#3e2723"/>
+  <circle cx="206" cy="98" r="7" fill="#fffde7"/>
+  <circle cx="206" cy="98" r="3.5" fill="#ffd600"/>
+  <rect x="204" y="110" width="10" height="6" rx="2" fill="#e0e0e0"/>
+  <rect x="26" y="94" width="7" height="10" rx="2" fill="#d32f2f"/>
+  <rect x="96" y="106" width="34" height="9" rx="2" fill="#fffde7"/>
+  <path d="M196 62 L208 52" stroke="#1b5e20" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="210" cy="50" r="5" fill="#1b5e20"/>
+  <rect x="36" y="92" width="166" height="4" rx="2" fill="#a5d6a7" opacity="0.8"/>
+</svg>

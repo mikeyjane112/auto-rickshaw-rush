@@ -50,14 +50,38 @@ flutter/
     └── runner_test.dart    # state + spawner tests (flutter test)
 ```
 
+## Assets (regenerated 2026-12-10)
+
+One flat, bold, colourful Mumbai street art set, shared with the
+Godot project and the web preview — SVG sources in
+`../assets/sprites/`, copied into `assets/sprites/` here and
+declared in `pubspec.yaml`. The road decodes the SVGs once
+(`vector_graphics` `loadPicture` in `runner_game.dart`) and
+blits them with `canvas.drawPicture`; menu icons are
+`SvgPicture` widgets. If a picture fails to load, that entity
+falls back to the old flat-shape drawing, so a missing asset
+can never blank the game. Covered: 3 rickshaw paints, car /
+bus / truck, barricade, pothole, banner, ₹ fare coin, shield +
+magnet power-ups, 4 route backgrounds, menu icons. No text
+inside any image. PNG exports are generated on demand from
+the SVGs — see `../assets/tools/render-pngs.mjs`.
+
 ## Responsive — how it works
 
 - Portrait-first. `Responsive.gameArea()` sizes the road from
   `LayoutBuilder`: full width, height capped at 62% of the screen
-  (620px max) so HUD + controls fit below it on short phones.
+  (620px max) **and** at screen height minus ~220px reserved for
+  HUD + controls, so on a 360×640 phone the touch controls stay
+  on screen without scrolling.
 - Breakpoints on the short side: <400px = small phone, >=600px =
   tablet. `SafeArea` everywhere; lane/jump/slide buttons never
-  below 48px.
+  below 48px (56px tall, equal-width `Expanded` buttons with
+  scale-down labels).
+- HUD chips are a `Wrap`, not a `Row` — on a 360px phone the
+  combo chip wraps to a second line instead of overflowing.
+- Home title scales with width (`Responsive.titleFont`); the
+  header shows the regenerated rickshaw art, route/Garage rows
+  show their icons, Buy buttons are 48px tall.
 - Lane rows are fractions of the game area (38% / 58% / 78%),
   not fixed pixels — the same code works on 360px and 800px.
 - Swipe AND buttons do the same actions, so the game is playable
@@ -66,8 +90,9 @@ flutter/
 ## Performance — how it stays fast
 
 - **Road is Flame canvas, not Flutter widgets.** Road, lanes,
-  traffic, fares and the rickshaw are drawn as rects/circles on
-  one canvas per frame. HUD widgets rebuild only when
+  traffic, fares and the rickshaw are drawn from the regenerated
+  SVG set (`assets/sprites/`) on one canvas per frame, with
+  flat-shape fallback per entity. HUD widgets rebuild only when
   `RunController` notifies — never 60×/second, never `setState`
   in the loop.
 - **Object pooling:** traffic / fares / power-ups come from a
@@ -77,8 +102,10 @@ flutter/
 - **Particles capped at 20**, pooled list, no allocation in the
   hot loop.
 - **RepaintBoundary** around the `GameWidget`.
-- **No image assets in v1** — everything is drawn shapes, so the
-  APK stays small. Add a sprite atlas later if art arrives.
+- **SVGs decoded once, blitted per frame.** The regenerated
+  SVG set is decoded once in `onLoad` into `PictureInfo`;
+  per frame the game only draws pictures. Total SVG payload
+  is ~50 KB.
 - **Game loop only runs while playing** (game created per screen).
 - **Physics is simple on purpose:** jump arc + gravity in the
   Flame update, no Jolt needed for a 2D side view (Jolt stays

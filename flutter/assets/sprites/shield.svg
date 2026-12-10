@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Shield power-up">
+  <!-- Auto Rickshaw Rush — shield power-up. Flat bold style. -->
+  <path d="M60 8 L104 24 V60 Q104 92 60 112 Q16 92 16 60 V24 Z" fill="#00acc1"/>
+  <path d="M60 16 L96 30 V60 Q96 86 60 104 Q24 86 24 60 V30 Z" fill="#4dd0e1"/>
+  <path d="M40 60 L54 74 L82 44" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

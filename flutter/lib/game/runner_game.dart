@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:vector_graphics/vector_graphics.dart';
 import 'run_controller.dart';
 import 'runner_state.dart';
 import 'spawner.dart';
@@ -20,8 +21,14 @@ import 'spawner.dart';
 /// banners must be slid under, vehicles must be dodged by lane.
 ///
 /// Performance:
-/// - Everything is drawn on canvas (rects + circles + text) —
-///   no Flutter widgets in the loop, no image assets in v1.
+/// - The road is drawn from the regenerated SVG sprite set
+///   (assets/sprites/*.svg, see ../../assets/README.md) —
+///   flat bold Mumbai street style, one set for Godot,
+///   Flutter and the web preview. SVGs are decoded once in
+///   [onLoad] into [PictureInfo] and blitted with
+///   canvas.drawPicture per frame. If a picture fails to
+///   load, the world falls back to the old flat-shape
+///   drawing, so a missing asset can never blank the game.
 /// - Obstacles / fares / power-ups come from fixed pools
 ///   (max 24 live entities). Spawning reuses an inactive entry;
 ///   nothing is allocated per spawn and nothing is freed per
@@ -33,6 +40,12 @@ class RunnerGame extends FlameGame {
 
   final RunController controller;
   late final _World world;
+
+  /// Decoded SVG pictures by file key (e.g. 'car',
+  /// 'bg-marine-drive'). Missing keys mean that picture
+  /// failed to load — render falls back to flat shapes
+  /// for that entity.
+  final Map<String, PictureInfo> pictures = {};
 
   /// 0 = top lane, 1 = middle, 2 = bottom.
   int lane = 1;
@@ -65,6 +78,38 @@ class RunnerGame extends FlameGame {
 
   @override
   Future<void> onLoad() async {
+    // Decode the regenerated SVG set once. Each load is
+    // guarded: a missing file leaves that key out and the
+    // world draws the old flat shape instead — never a
+    // crash, never blank.
+    const names = [
+      'rickshaw-yellow-black',
+      'rickshaw-green-cream',
+      'rickshaw-festival',
+      'car',
+      'bus',
+      'truck',
+      'barricade',
+      'pothole',
+      'banner',
+      'coin',
+      'shield',
+      'magnet',
+      'bg-marine-drive',
+      'bg-old-delhi',
+      'bg-chennai-beach',
+      'bg-jaipur-pink',
+    ];
+    for (final name in names) {
+      try {
+        pictures[name] = await loadPicture(
+          AssetBytesLoader('assets/sprites/$name.svg'),
+          null,
+        );
+      } catch (_) {
+        // Fallback drawing covers this picture (see _World).
+      }
+    }
     world = _World(controller, this);
     add(world);
   }
@@ -281,15 +326,68 @@ class _World extends PositionComponent {
     }
   }
 
+  /// Picture for an entity kind, or null to fall back to
+  /// flat-shape drawing (picture failed to load).
+  PictureInfo? _pictureFor(_Kind kind) => switch (kind) {
+        _Kind.car => game.pictures['car'],
+        _Kind.bus => game.pictures['bus'],
+        _Kind.barricade => game.pictures['barricade'],
+        _Kind.pothole => game.pictures['pothole'],
+        _Kind.banner => game.pictures['banner'],
+        _Kind.fare => game.pictures['coin'],
+        _Kind.shield => game.pictures['shield'],
+        _Kind.magnet => game.pictures['magnet'],
+      };
+
+  /// Draw a picture centred at (cx, cy), width w, keeping its
+  /// aspect ratio. [squashY] flattens it (slide pose).
+  void _drawPicture(
+    Canvas canvas,
+    PictureInfo info,
+    double cx,
+    double cy,
+    double w, {
+    double squashY = 1.0,
+  }) {
+    final size = info.size;
+    final h = w * size.height / size.width * squashY;
+    canvas.save();
+    canvas.translate(cx - w / 2, cy - h / 2);
+    canvas.scale(w / size.width, h / size.height);
+    canvas.drawPicture(info.picture);
+    canvas.restore();
+  }
+
+  /// Route background, fit to the game width and anchored at
+  /// the top (sky + skyline show; the flat road rect below
+  /// covers the image's own road strip).
+  void _drawBackground(Canvas canvas, PictureInfo info) {
+    final size = info.size;
+    final h = size.x * size.height / size.width;
+    canvas.save();
+    canvas.scale(size.x / size.width, h / size.height);
+    canvas.drawPicture(info.picture);
+    canvas.restore();
+  }
+
   @override
   void render(Canvas canvas) {
     final paint = Paint();
     final palette = controller.route.palette;
-    // Sky + road.
-    canvas.drawRect(
-      Rect.fromLTWH(0, 0, size.x, size.y),
-      Paint()..color = Color(palette.$1),
-    );
+    // Background: route art if loaded, else the flat sky colour.
+    final bg = game.pictures[controller.route.backgroundAsset
+        .split('/')
+        .last
+        .replaceAll('.svg', '')];
+    if (bg != null) {
+      _drawBackground(canvas, bg);
+    } else {
+      canvas.drawRect(
+        Rect.fromLTWH(0, 0, size.x, size.y),
+        Paint()..color = Color(palette.$1),
+      );
+    }
+    // Road.
     canvas.drawRect(
       Rect.fromLTWH(0, size.y * 0.32, size.x, size.y * 0.62),
       Paint()..color = Color(palette.$2),
@@ -302,7 +400,7 @@ class _World extends PositionComponent {
         canvas.drawRect(Rect.fromLTWH(x, y + size.y * 0.09, 24, 3), paint);
       }
     }
-    // Entities.
+    // Entities — sprite if loaded, flat shape as fallback.
     for (final e in _pool) {
       if (!e.active) continue;
       final y = laneY(e.lane, size);
@@ -313,6 +411,28 @@ class _World extends PositionComponent {
         width: w,
         height: h,
       );
+      final picture = _pictureFor(e.kind);
+      if (picture != null) {
+        // Picture widths per kind (fractions of game width).
+        final sw = switch (e.kind) {
+          _Kind.car => size.x * 0.17,
+          _Kind.bus => size.x * 0.22,
+          _Kind.barricade => size.x * 0.12,
+          _Kind.pothole => size.x * 0.11,
+          _Kind.banner => size.x * 0.22,
+          _Kind.fare => size.x * 0.07,
+          _Kind.shield => size.x * 0.07,
+          _Kind.magnet => size.x * 0.07,
+        };
+        // Pothole sits on the road line, banner hangs above it.
+        final sy = switch (e.kind) {
+          _Kind.pothole => y + h * 0.35,
+          _Kind.banner => y - h * 0.35,
+          _ => y,
+        };
+        _drawPicture(canvas, picture, e.x, sy, sw);
+        continue;
+      }
       paint.color = switch (e.kind) {
         _Kind.car => const Color(0xFF1565C0),
         _Kind.bus => const Color(0xFF2E7D32),
@@ -337,31 +457,43 @@ class _World extends PositionComponent {
         );
       }
     }
-    // Rickshaw (yellow-black auto, drawn — no asset in v1).
+    // Rickshaw — selected Garage paint picture, or flat shape.
     final rx = size.x * 0.18;
     final ry = laneY(game.lane, size) - game.jumpOffset;
-    final rh = game.isSliding ? size.y * 0.04 : size.y * 0.075;
-    paint.color = const Color(0xFFFFD600);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
+    final rickshawPicture = game.pictures[controller.rickshaw.spriteKey];
+    if (rickshawPicture != null) {
+      _drawPicture(
+        canvas,
+        rickshawPicture,
+        rx,
+        ry,
+        size.x * 0.17,
+        squashY: game.isSliding ? 0.6 : 1.0,
+      );
+    } else {
+      final rh = game.isSliding ? size.y * 0.04 : size.y * 0.075;
+      paint.color = const Color(0xFFFFD600);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: Offset(rx, ry),
+            width: size.x * 0.11,
+            height: rh,
+          ),
+          const Radius.circular(8),
+        ),
+        paint,
+      );
+      paint.color = Colors.black;
+      canvas.drawRect(
         Rect.fromCenter(
           center: Offset(rx, ry),
           width: size.x * 0.11,
-          height: rh,
+          height: 4,
         ),
-        const Radius.circular(8),
-      ),
-      paint,
-    );
-    paint.color = Colors.black;
-    canvas.drawRect(
-      Rect.fromCenter(
-        center: Offset(rx, ry),
-        width: size.x * 0.11,
-        height: 4,
-      ),
-      paint,
-    );
+        paint,
+      );
+    }
     // Sparks.
     paint.color = Colors.amber;
     for (final s in _sparks) {

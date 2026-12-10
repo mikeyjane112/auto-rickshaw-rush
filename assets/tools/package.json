@@ -1,0 +1,1 @@
+{"dependencies":{"@resvg/resvg-js":"^2.0.0"},"description":"On-demand PNG export for the Auto Rickshaw Rush SVG asset set.","name":"auto-rickshaw-rush-assets","private":true,"scripts":{"render":"node render-pngs.mjs"},"type":"module","version":"1.0.0"}

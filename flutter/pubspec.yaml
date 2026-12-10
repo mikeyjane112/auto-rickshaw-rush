@@ -14,6 +14,12 @@ dependencies:
   # the rickshaw are drawn, not rebuilt as Flutter widgets.
   flame: ^1.17.0
   shared_preferences: ^2.2.2
+  # Regenerated art is SVG (assets/sprites/*.svg, same sources
+  # as the Godot version). flutter_svg draws the menu icons as
+  # widgets; vector_graphics draws the game sprites on the
+  # Flame canvas (loadPicture -> canvas.drawPicture).
+  flutter_svg: ^2.0.0
+  vector_graphics: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -22,3 +28,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # Regenerated art (2026-12-10): flat bold Mumbai street style,
+  # SVG sources in ../../assets/sprites/, PNG exports here.
+  # Same set as the Godot version and the web preview.
+  assets:
+    - assets/sprites/

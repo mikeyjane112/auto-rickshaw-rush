@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../game/run_controller.dart';
 import '../models/rickshaw.dart';
 import '../models/route.dart';
+import '../utils/responsive.dart';
 import 'game_screen.dart';
 
 /// Home: play, route picker, Garage, rickshaw picker.
@@ -24,11 +26,18 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
+                  // Regenerated rickshaw art as the header.
+                  SvgPicture.asset(
+                    'assets/sprites/rickshaw-yellow-black.svg',
+                    height: 110,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
                     '🛺 Auto Rickshaw Rush',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 28,
+                      fontSize: Responsive.titleFont(constraints.maxWidth),
                       fontWeight: FontWeight.bold,
                     ),
                     textAlign: TextAlign.center,
@@ -69,6 +78,12 @@ class HomeScreen extends StatelessWidget {
                   const _SectionTitle('Rickshaws'),
                   ...rickshaws.map(
                     (r) => ListTile(
+                      leading: SvgPicture.asset(
+                        r.spriteAsset,
+                        width: 56,
+                        height: 40,
+                        fit: BoxFit.contain,
+                      ),
                       title: Text(r.name,
                           style: const TextStyle(color: Colors.white)),
                       subtitle: Text(
@@ -122,6 +137,11 @@ class _RouteRow extends StatelessWidget {
         final locked = route.unlockFares > controller.bankedFares;
         final selected = controller.route.id == route.id;
         return ListTile(
+          leading: SvgPicture.asset(
+            'assets/sprites/icon-route.svg',
+            width: 28,
+            height: 28,
+          ),
           title: Text(route.name,
               style: const TextStyle(color: Colors.white)),
           subtitle: Text(
@@ -153,6 +173,15 @@ class _GarageRow extends StatelessWidget {
         final owned = controller.ownedGarage.contains(item.id);
         final afford = controller.bankedFares >= item.priceFares;
         return ListTile(
+          leading: SvgPicture.asset(
+            switch (item.id) {
+              'shield_chassis' => 'assets/sprites/shield.svg',
+              'fare_magnet' => 'assets/sprites/magnet.svg',
+              _ => 'assets/sprites/coin.svg',
+            },
+            width: 28,
+            height: 28,
+          ),
           title: Text(item.name,
               style: const TextStyle(color: Colors.white)),
           subtitle: Text(
@@ -173,6 +202,9 @@ class _GarageRow extends StatelessWidget {
                           }
                         }
                       : null,
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(64, Responsive.minTouch),
+                  ),
                   child: const Text('Buy'),
                 ),
         );

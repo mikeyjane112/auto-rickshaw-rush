@@ -24,11 +24,47 @@ const JUMP_VELOCITY: float = 9.0
 const GRAVITY: float = 24.0
 const SLIDE_TIME: float = 0.7
 
+## Player art — regenerated flat Mumbai-street sprites
+## (assets/sprites/*.svg, see assets/README.md). One Sprite3D
+## billboard keeps the skeleton light: no 3D model import,
+## no extra megabytes, and the same SVGs are used by the
+## Flutter port and the web preview. Godot 4 imports SVG
+## natively, so the sources are the textures — no PNGs in
+## the repo (PNG exports are generated on demand, see
+## assets/tools/render-pngs.mjs).
+const PAINT_TEXTURES: Dictionary = {
+	"yellow_black": preload("res://assets/sprites/rickshaw-yellow-black.svg"),
+	"green_cream": preload("res://assets/sprites/rickshaw-green-cream.svg"),
+	"festival": preload("res://assets/sprites/rickshaw-festival.svg"),
+}
+
 var lane: int = 1  # 0 = left, 1 = middle, 2 = right
 var vertical_velocity: float = 0.0
 var is_sliding: bool = false
 var slide_timer: float = 0.0
 var is_alive: bool = true
+var paint_id: String = "yellow_black"
+var _sprite: Sprite3D
+
+
+func _ready() -> void:
+	_sprite = Sprite3D.new()
+	_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	# 480 px wide PNG at 0.005 m/px = 2.4 m wide on screen,
+	# about the width of a real auto-rickshaw.
+	_sprite.pixel_size = 0.005
+	_sprite.position = Vector3(0, 1.0, 0)
+	_sprite.texture = PAINT_TEXTURES[paint_id]
+	add_child(_sprite)
+
+
+## Switch the Garage paint (data/rickshaws.json ids).
+func set_paint(p_paint_id: String) -> void:
+	if not PAINT_TEXTURES.has(p_paint_id):
+		return
+	paint_id = p_paint_id
+	if _sprite != null:
+		_sprite.texture = PAINT_TEXTURES[paint_id]
 
 
 func _physics_process(delta: float) -> void:

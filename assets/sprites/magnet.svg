@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Fare magnet power-up">
+  <!-- Auto Rickshaw Rush — magnet power-up. Flat bold style. -->
+  <path d="M30 22 L30 62 Q30 96 60 96 Q90 96 90 62 L90 22 L66 22 L66 60 Q66 72 60 72 Q54 72 54 60 L54 22 Z" fill="#e91e63"/>
+  <path d="M30 22 L54 22 L54 40 L30 40 Z" fill="#eceff1"/>
+  <path d="M66 22 L90 22 L90 40 L66 40 Z" fill="#eceff1"/>
+  <path d="M30 40 L54 40 L54 46 L30 46 Z" fill="#b0bec5"/>
+  <path d="M66 40 L90 40 L90 46 L66 46 Z" fill="#b0bec5"/>
+  <circle cx="102" cy="102" r="6" fill="#ffd600"/>
+  <circle cx="16" cy="108" r="4" fill="#ffd600"/>
+</svg>

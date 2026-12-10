@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Route map pin icon">
+  <!-- Auto Rickshaw Rush — menu icon: route (map pin). -->
+  <circle cx="60" cy="60" r="54" fill="#1b2a4a"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#ff8f00" stroke-width="4"/>
+  <path d="M60 20 Q82 20 82 44 Q82 66 60 88 Q38 66 38 44 Q38 20 60 20 Z" fill="#e91e63"/>
+  <circle cx="60" cy="44" r="12" fill="#ffffff"/>
+</svg>

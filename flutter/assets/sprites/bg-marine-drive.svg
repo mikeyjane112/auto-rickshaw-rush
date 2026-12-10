@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Marine Drive Mumbai at sunset with the sea and skyline">
+  <!-- Auto Rickshaw Rush — route background: Marine Drive, Mumbai. Sunset sky, sea on the left, skyline, Queen's Necklace lights. No text in image. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7e2a4d"/><stop offset="0.45" stop-color="#e2574c"/><stop offset="0.75" stop-color="#ff8f00"/><stop offset="1" stop-color="#ffd54f"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1565c0"/><stop offset="1" stop-color="#0d47a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <circle cx="920" cy="180" r="70" fill="#fff3d6" opacity="0.95"/>
+  <circle cx="920" cy="180" r="96" fill="#fff3d6" opacity="0.25"/>
+  <!-- clouds -->
+  <g fill="#ffffff" opacity="0.35">
+    <ellipse cx="240" cy="110" rx="90" ry="18"/><ellipse cx="320" cy="98" rx="60" ry="14"/>
+    <ellipse cx="700" cy="80" rx="70" ry="14"/>
+  </g>
+  <!-- sea, left -->
+  <path d="M0 380 Q200 360 420 380 L420 600 L0 600 Z" fill="url(#sea)"/>
+  <g stroke="#64b5f6" stroke-width="5" stroke-linecap="round" opacity="0.7">
+    <path d="M40 420 Q120 410 200 420"/><path d="M120 470 Q200 460 280 470"/><path d="M30 520 Q110 512 190 520"/>
+  </g>
+  <!-- skyline -->
+  <g fill="#4e1f1f">
+    <rect x="430" y="260" width="70" height="220"/><rect x="510" y="210" width="60" height="270"/>
+    <rect x="580" y="280" width="80" height="200"/><rect x="670" y="230" width="56" height="250"/>
+    <rect x="736" y="290" width="76" height="190"/><rect x="822" y="250" width="64" height="230"/>
+    <rect x="896" y="300" width="80" height="180"/><rect x="986" y="240" width="70" height="240"/>
+    <rect x="1066" y="290" width="64" height="190"/><rect x="1140" y="320" width="60" height="160"/>
+  </g>
+  <!-- lit windows -->
+  <g fill="#ffd600">
+    <rect x="445" y="280" width="8" height="10"/><rect x="465" y="310" width="8" height="10"/><rect x="445" y="350" width="8" height="10"/>
+    <rect x="525" y="240" width="8" height="10"/><rect x="545" y="280" width="8" height="10"/><rect x="525" y="330" width="8" height="10"/>
+    <rect x="600" y="300" width="8" height="10"/><rect x="625" y="340" width="8" height="10"/><rect x="685" y="260" width="8" height="10"/>
+    <rect x="750" y="310" width="8" height="10"/><rect x="840" y="270" width="8" height="10"/><rect x="860" y="320" width="8" height="10"/>
+    <rect x="915" y="320" width="8" height="10"/><rect x="1005" y="270" width="8" height="10"/><rect x="1025" y="320" width="8" height="10"/>
+    <rect x="1080" y="310" width="8" height="10"/><rect x="1155" y="340" width="8" height="10"/>
+  </g>
+  <!-- Queen's Necklace: curve of lights along the bay -->
+  <g fill="#ffe082">
+    <circle cx="430" cy="392" r="5"/><circle cx="360" cy="400" r="5"/><circle cx="290" cy="412" r="5"/>
+    <circle cx="225" cy="428" r="5"/><circle cx="165" cy="448" r="5"/><circle cx="110" cy="472" r="5"/><circle cx="60" cy="500" r="5"/>
+  </g>
+  <!-- promenade + road foreground -->
+  <rect x="0" y="480" width="1200" height="120" fill="#3e2723"/>
+  <rect x="0" y="480" width="1200" height="10" fill="#ffe082"/>
+  <g fill="#ffd600"><rect x="60" y="536" width="60" height="10" rx="4"/><rect x="220" y="536" width="60" height="10" rx="4"/><rect x="380" y="536" width="60" height="10" rx="4"/><rect x="540" y="536" width="60" height="10" rx="4"/><rect x="700" y="536" width="60" height="10" rx="4"/><rect x="860" y="536" width="60" height="10" rx="4"/><rect x="1020" y="536" width="60" height="10" rx="4"/></g>
+</svg>

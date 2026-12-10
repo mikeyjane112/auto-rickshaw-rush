@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" role="img" aria-label="Green city bus, front facing left">
+  <!-- Auto Rickshaw Rush — traffic bus. Flat bold style, faces left. No text in image. -->
+  <rect x="14" y="138" width="332" height="8" rx="4" fill="#000" opacity="0.12"/>
+  <circle cx="84" cy="124" r="22" fill="#1b1b1b"/>
+  <circle cx="84" cy="124" r="11" fill="#90a4ae"/>
+  <circle cx="84" cy="124" r="4" fill="#1b1b1b"/>
+  <circle cx="288" cy="124" r="22" fill="#1b1b1b"/>
+  <circle cx="288" cy="124" r="11" fill="#90a4ae"/>
+  <circle cx="288" cy="124" r="4" fill="#1b1b1b"/>
+  <!-- body -->
+  <rect x="24" y="42" width="316" height="86" rx="12" fill="#2e7d32"/>
+  <rect x="24" y="112" width="316" height="16" rx="6" fill="#1b5e20"/>
+  <!-- roof -->
+  <rect x="24" y="42" width="316" height="10" rx="5" fill="#66bb6a"/>
+  <!-- windows -->
+  <g fill="#b3e5fc">
+    <rect x="40" y="58" width="34" height="30" rx="4"/>
+    <rect x="82" y="58" width="34" height="30" rx="4"/>
+    <rect x="124" y="58" width="34" height="30" rx="4"/>
+    <rect x="166" y="58" width="34" height="30" rx="4"/>
+    <rect x="208" y="58" width="34" height="30" rx="4"/>
+    <rect x="250" y="58" width="34" height="30" rx="4"/>
+  </g>
+  <!-- driver window (front, left) -->
+  <rect x="292" y="58" width="34" height="30" rx="4" fill="#e1f5fe"/>
+  <!-- destination board (blank, no text) -->
+  <rect x="292" y="94" width="34" height="10" rx="2" fill="#ff8f00"/>
+  <!-- door -->
+  <path d="M118 94 L118 128 M162 94 L162 128" stroke="#1b5e20" stroke-width="3"/>
+  <rect x="120" y="94" width="40" height="34" fill="#a5d6a7" opacity="0.35"/>
+  <!-- headlight + tail light -->
+  <circle cx="32" cy="118" r="6" fill="#fffde7"/>
+  <rect x="332" y="112" width="8" height="10" rx="2" fill="#d32f2f"/>
+  <!-- stripe -->
+  <rect x="24" y="96" width="316" height="5" fill="#ffd600"/>
+</svg>

@@ -14,12 +14,22 @@ class RouteInfo {
   final double trafficDensity;
   final int unlockFares;
 
-  /// Sky / road colours per route (no image assets in v1).
+  /// Sky / road colours per route (fallback while the
+  /// background sprite loads, or if it fails to load).
   (int sky, int road) get palette => switch (id) {
         'old_delhi' => (0xFFFFE0B2, 0xFF5D4037),
         'chennai_beach' => (0xFFB3E5FC, 0xFF4E342E),
         'jaipur_pink' => (0xFFF8BBD0, 0xFF6D4C41),
         _ => (0xFFFFCC80, 0xFF3E2723), // Marine Drive sunset
+      };
+
+  /// Regenerated background art for this route
+  /// (assets/sprites/bg-<route>.svg, see ../../assets/README.md).
+  String get backgroundAsset => switch (id) {
+        'old_delhi' => 'sprites/bg-old-delhi.svg',
+        'chennai_beach' => 'sprites/bg-chennai-beach.svg',
+        'jaipur_pink' => 'sprites/bg-jaipur-pink.svg',
+        _ => 'sprites/bg-marine-drive.svg',
       };
 }
 

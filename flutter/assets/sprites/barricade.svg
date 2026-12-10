@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" role="img" aria-label="Orange and white striped road barricade">
+  <!-- Auto Rickshaw Rush — barricade obstacle. Flat bold style. No text in image. -->
+  <!-- Stripes are polygons already inside the panel bounds (no
+       clip-path: Godot's SVG import ignores it). -->
+  <rect x="10" y="128" width="180" height="8" rx="4" fill="#000" opacity="0.12"/>
+  <!-- legs -->
+  <path d="M44 74 L34 128" stroke="#5d4037" stroke-width="10" stroke-linecap="round"/>
+  <path d="M156 74 L166 128" stroke="#5d4037" stroke-width="10" stroke-linecap="round"/>
+  <path d="M60 74 L56 128" stroke="#5d4037" stroke-width="8" stroke-linecap="round"/>
+  <path d="M140 74 L144 128" stroke="#5d4037" stroke-width="8" stroke-linecap="round"/>
+  <!-- panel -->
+  <rect x="20" y="30" width="160" height="44" rx="6" fill="#ff6f00"/>
+  <g fill="#ffffff">
+    <polygon points="30,74 70,30 90,30 50,74"/>
+    <polygon points="90,74 130,30 150,30 110,74"/>
+    <polygon points="150,74 180,40 180,30 170,30"/>
+  </g>
+  <rect x="20" y="30" width="160" height="44" rx="6" fill="none" stroke="#bf360c" stroke-width="4"/>
+  <!-- feet -->
+  <rect x="24" y="122" width="34" height="10" rx="4" fill="#5d4037"/>
+  <rect x="142" y="122" width="34" height="10" rx="4" fill="#5d4037"/>
+  <!-- top light -->
+  <circle cx="100" cy="22" r="9" fill="#ffd600"/>
+  <circle cx="100" cy="22" r="4" fill="#ff8f00"/>
+</svg>

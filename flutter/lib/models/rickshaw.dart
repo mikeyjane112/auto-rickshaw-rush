@@ -13,6 +13,13 @@ class RickshawInfo {
   final String name;
   final double topSpeedBonus;
   final int unlockFares;
+
+  /// Regenerated paint sprite for this rickshaw
+  /// (assets/sprites/rickshaw-<id>.svg).
+  String get spriteAsset => 'sprites/rickshaw-$id.svg';
+
+  /// Key into [RunnerGame.pictures] (file name without extension).
+  String get spriteKey => spriteAsset.split('/').last.replaceAll('.svg', '');
 }
 
 const rickshaws = <RickshawInfo>[

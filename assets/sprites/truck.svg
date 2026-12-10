@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" role="img" aria-label="Red cargo truck, front facing left">
+  <!-- Auto Rickshaw Rush — traffic truck. Flat bold style, faces left. No text in image. -->
+  <rect x="14" y="146" width="332" height="8" rx="4" fill="#000" opacity="0.12"/>
+  <circle cx="70" cy="132" r="22" fill="#1b1b1b"/>
+  <circle cx="70" cy="132" r="11" fill="#90a4ae"/>
+  <circle cx="70" cy="132" r="4" fill="#1b1b1b"/>
+  <circle cx="180" cy="132" r="22" fill="#1b1b1b"/>
+  <circle cx="180" cy="132" r="11" fill="#90a4ae"/>
+  <circle cx="180" cy="132" r="4" fill="#1b1b1b"/>
+  <circle cx="300" cy="132" r="22" fill="#1b1b1b"/>
+  <circle cx="300" cy="132" r="11" fill="#90a4ae"/>
+  <circle cx="300" cy="132" r="4" fill="#1b1b1b"/>
+  <!-- cab (front, left) -->
+  <path d="M24 132 L24 74 Q24 62 36 62 L86 62 Q98 62 100 74 L104 96 L104 132 Z" fill="#c62828"/>
+  <path d="M34 72 L60 72 L60 96 L34 96 Z" fill="#b3e5fc"/>
+  <path d="M66 72 L90 72 L94 96 L66 96 Z" fill="#b3e5fc"/>
+  <rect x="28" y="104" width="20" height="6" rx="2" fill="#90a4ae"/>
+  <circle cx="28" cy="118" r="6" fill="#fffde7"/>
+  <!-- cargo box -->
+  <rect x="108" y="34" width="228" height="98" rx="8" fill="#e53935"/>
+  <rect x="108" y="34" width="228" height="12" rx="6" fill="#ef5350"/>
+  <rect x="108" y="66" width="228" height="8" fill="#b71c1c"/>
+  <rect x="108" y="98" width="228" height="8" fill="#b71c1c"/>
+  <path d="M220 42 L220 132 M224 42 L224 132" stroke="#b71c1c" stroke-width="3"/>
+  <!-- bumper + tail light -->
+  <rect x="20" y="126" width="16" height="8" rx="2" fill="#90a4ae"/>
+  <rect x="330" y="118" width="8" height="10" rx="2" fill="#d32f2f"/>
+</svg>
